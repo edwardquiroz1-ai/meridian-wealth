@@ -8,19 +8,26 @@
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased">
 
+  <!-- Navbar -->
   <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
-      <div>
+    <div class="max-w-6xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="cursor-pointer" onclick="showSection('public')">
         <span class="text-lg font-bold tracking-wide text-white">MERIDIAN</span>
         <span class="block text-[10px] tracking-widest uppercase text-amber-400">Wealth Management</span>
       </div>
-      <div class="flex gap-3">
-        <button onclick="showSection('public')" class="text-sm text-slate-300 hover:text-white px-3 py-1.5">Overview</button>
-        <button onclick="showSection('portal')" class="text-sm font-semibold bg-amber-500 text-slate-950 px-4 py-1.5 rounded-lg hover:bg-amber-400">Client Portal</button>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="showSection('public')" class="text-xs sm:text-sm text-slate-300 hover:text-white px-2.5 py-1.5">Overview</button>
+        <button id="nav-portal-btn" onclick="showSection('portal')" class="text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 px-3.5 py-1.5 rounded-lg hover:bg-amber-400">
+          Client Sign In
+        </button>
+        <button onclick="showSection('admin')" class="text-xs sm:text-sm font-semibold border border-slate-700 text-slate-200 px-3 py-1.5 rounded-lg hover:border-amber-400 hover:text-amber-300">
+          Admin
+        </button>
       </div>
     </div>
   </header>
 
+  <!-- PUBLIC SITE -->
   <main id="public-section" class="max-w-6xl mx-auto px-5 py-16">
     <div class="max-w-2xl">
       <span class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full mb-4">
@@ -33,15 +40,16 @@
         Institutional fixed-income sleeves, global equity mandates, and real-time portfolio reporting built for private clients and family offices.
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
-        <button onclick="showSection('portal')" class="bg-amber-500 text-slate-950 font-semibold text-sm px-6 py-3 rounded-lg hover:bg-amber-400">
-          Open Client Portal
+        <button onclick="openAuth('register')" class="bg-amber-500 text-slate-950 font-semibold text-sm px-6 py-3 rounded-lg hover:bg-amber-400">
+          Open Investor Account
         </button>
-        <a href="#strategies" class="border border-slate-700 text-white text-sm font-semibold px-6 py-3 rounded-lg hover:border-slate-500">
-          View Strategies
-        </a>
+        <button onclick="openAuth('login')" class="border border-slate-700 text-white text-sm font-semibold px-6 py-3 rounded-lg hover:border-slate-500">
+          Client Portal Login
+        </button>
       </div>
     </div>
 
+    <!-- Stats -->
     <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4">
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
         <p class="text-xs text-slate-400 uppercase">Assets Managed</p>
@@ -61,131 +69,674 @@
       </div>
     </div>
 
+    <!-- Strategies -->
     <div id="strategies" class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-        <span class="text-xs text-amber-400 font-semibold">CONSERVATIVE</span>
-        <h2 class="text-xl font-bold text-white mt-2">Sovereign Treasury Reserve</h2>
-        <p class="text-sm text-slate-400 mt-2">Short-duration US Treasury bills and investment-grade sovereign notes with daily liquidity.</p>
-        <p class="mt-4 text-lg font-bold text-emerald-400">5.4% – 6.0% Target Yield</p>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <span class="text-xs text-amber-400 font-semibold">CONSERVATIVE</span>
+          <h2 class="text-xl font-bold text-white mt-2">Sovereign Treasury Reserve</h2>
+          <p class="text-sm text-slate-400 mt-2">Short-duration US Treasury bills and investment-grade sovereign notes with daily liquidity.</p>
+          <p class="mt-4 text-lg font-bold text-emerald-400">5.4% – 6.0% Target Yield</p>
+        </div>
+        <button onclick="openAuth('register')" class="mt-5 text-xs font-semibold text-amber-400 hover:text-amber-300 text-left">
+          Open Account with Mandate →
+        </button>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-        <span class="text-xs text-amber-400 font-semibold">BALANCED</span>
-        <h2 class="text-xl font-bold text-white mt-2">Global Endowment Mandate</h2>
-        <p class="text-sm text-slate-400 mt-2">55% global core equities, 30% fixed income, and 15% inflation-hedged real assets.</p>
-        <p class="mt-4 text-lg font-bold text-emerald-400">8.5% – 10.2% Target Yield</p>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <span class="text-xs text-amber-400 font-semibold">BALANCED</span>
+          <h2 class="text-xl font-bold text-white mt-2">Global Endowment Mandate</h2>
+          <p class="text-sm text-slate-400 mt-2">55% global core equities, 30% fixed income, and 15% inflation-hedged real assets.</p>
+          <p class="mt-4 text-lg font-bold text-emerald-400">8.5% – 10.2% Target Yield</p>
+        </div>
+        <button onclick="openAuth('register')" class="mt-5 text-xs font-semibold text-amber-400 hover:text-amber-300 text-left">
+          Open Account with Mandate →
+        </button>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-        <span class="text-xs text-amber-400 font-semibold">GROWTH</span>
-        <h2 class="text-xl font-bold text-white mt-2">Asymmetric Capital Growth</h2>
-        <p class="text-sm text-slate-400 mt-2">Concentrated institutional equity compounders paired with senior secured private credit.</p>
-        <p class="mt-4 text-lg font-bold text-emerald-400">12.5% – 15.8% Target Yield</p>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <span class="text-xs text-amber-400 font-semibold">GROWTH</span>
+          <h2 class="text-xl font-bold text-white mt-2">Asymmetric Capital Growth</h2>
+          <p class="text-sm text-slate-400 mt-2">Concentrated institutional equity compounders paired with senior secured private credit.</p>
+          <p class="mt-4 text-lg font-bold text-emerald-400">12.5% – 15.8% Target Yield</p>
+        </div>
+        <button onclick="openAuth('register')" class="mt-5 text-xs font-semibold text-amber-400 hover:text-amber-300 text-left">
+          Open Account with Mandate →
+        </button>
       </div>
     </div>
   </main>
 
+  <!-- USER AUTH & DASHBOARD SECTION -->
   <section id="portal-section" class="hidden max-w-6xl mx-auto px-5 py-12">
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
-      <div>
-        <span class="text-xs text-amber-400 uppercase font-semibold">Account #MW-40918</span>
-        <h2 class="text-2xl font-bold text-white">Investor Portfolio &amp; Ledger</h2>
-      </div>
-      <button onclick="showSection('public')" class="text-xs border border-slate-700 px-3 py-2 rounded-lg text-slate-300 hover:text-white">
-        ← Back to Public Site
-      </button>
-    </div>
 
-    <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-        <p class="text-xs text-slate-400 uppercase">Total Portfolio Value</p>
-        <p id="total-balance" class="text-2xl font-bold text-white mt-1">$250,000</p>
+    <!-- Auth Box (Shown when no user is signed in) -->
+    <div id="user-auth-box" class="max-w-md mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-7">
+      <div class="flex border-b border-slate-800 mb-6">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-amber-400 text-amber-400">
+          Sign In
+        </button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white">
+          Create Account
+        </button>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-        <p class="text-xs text-slate-400 uppercase">Allocated Capital</p>
-        <p id="invested-balance" class="text-2xl font-bold text-emerald-400 mt-1">$210,000</p>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-        <p class="text-xs text-slate-400 uppercase">Cash Custody</p>
-        <p class="text-2xl font-bold text-amber-400 mt-1">$40,000</p>
-      </div>
-    </div>
 
-    <div class="mt-8 bg-slate-900 border border-slate-800 rounded-xl p-6 max-w-lg">
-      <h3 class="text-base font-bold text-white">Add Capital Allocation</h3>
-      <form onsubmit="addAllocation(event)" class="mt-4 space-y-4">
-        <select id="strategy-select" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white">
-          <option value="Sovereign Treasury Reserve">Sovereign Treasury Reserve</option>
-          <option value="Global Endowment Mandate">Global Endowment Mandate</option>
-          <option value="Asymmetric Capital Growth">Asymmetric Capital Growth</option>
-        </select>
-        <input id="amount-input" type="number" min="1000" value="15000" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white" />
+      <!-- Login Form -->
+      <form id="login-form" onsubmit="handleUserLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase text-slate-400 mb-1.5">Email Address</label>
+          <input id="login-email" type="email" placeholder="investor@domain.com" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase text-slate-400 mb-1.5">Password</label>
+          <input id="login-password" type="password" placeholder="••••••••" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+        <p id="login-error" class="hidden text-xs text-rose-400"></p>
         <button type="submit" class="w-full bg-amber-500 text-slate-950 font-semibold text-sm py-2.5 rounded-lg hover:bg-amber-400">
-          Post Allocation
+          Access Investor Dashboard
+        </button>
+        <p class="text-[11px] text-slate-500 text-center pt-1">
+          Demo Account: <span class="text-slate-300">demo@meridian.com</span> / <span class="text-slate-300">demo123</span>
+        </p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" onsubmit="handleUserRegister(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs uppercase text-slate-400 mb-1.5">Full Legal Name</label>
+          <input id="reg-name" type="text" placeholder="Jordan Vance" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase text-slate-400 mb-1.5">Email Address</label>
+          <input id="reg-email" type="email" placeholder="jordan@domain.com" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase text-slate-400 mb-1.5">Create Password</label>
+          <input id="reg-password" type="password" minlength="4" placeholder="Minimum 4 characters" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase text-slate-400 mb-1.5">Primary Portfolio Mandate</label>
+          <select id="reg-mandate" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white">
+            <option value="Sovereign Treasury Reserve">Sovereign Treasury Reserve (5.4%–6.0%)</option>
+            <option value="Global Endowment Mandate">Global Endowment Mandate (8.5%–10.2%)</option>
+            <option value="Asymmetric Capital Growth">Asymmetric Capital Growth (12.5%–15.8%)</option>
+          </select>
+        </div>
+        <p id="register-error" class="hidden text-xs text-rose-400"></p>
+        <button type="submit" class="w-full bg-amber-500 text-slate-950 font-semibold text-sm py-2.5 rounded-lg hover:bg-amber-400">
+          Create Investor Account
         </button>
       </form>
     </div>
 
-    <div class="mt-8 bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto">
-      <table class="w-full text-left text-sm">
-        <thead class="bg-slate-950 text-xs uppercase text-slate-400">
-          <tr>
-            <th class="px-4 py-3">Ref</th>
-            <th class="px-4 py-3">Strategy / Description</th>
-            <th class="px-4 py-3 text-right">Amount</th>
-            <th class="px-4 py-3">Status</th>
-          </tr>
-        </thead>
-        <tbody id="ledger-body" class="divide-y divide-slate-800">
-          <tr>
-            <td class="px-4 py-3 font-mono text-xs text-amber-400">TX-101</td>
-            <td class="px-4 py-3 text-white">Sovereign Treasury Reserve</td>
-            <td class="px-4 py-3 text-right font-semibold">$140,000</td>
-            <td class="px-4 py-3 text-emerald-400 text-xs">Settled</td>
-          </tr>
-          <tr>
-            <td class="px-4 py-3 font-mono text-xs text-amber-400">TX-102</td>
-            <td class="px-4 py-3 text-white">Global Endowment Mandate</td>
-            <td class="px-4 py-3 text-right font-semibold">$70,000</td>
-            <td class="px-4 py-3 text-emerald-400 text-xs">Settled</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- Signed-In User Dashboard -->
+    <div id="user-dashboard" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <span id="portal-account-label" class="text-xs text-amber-400 uppercase font-semibold"></span>
+          <h2 class="text-2xl font-bold text-white">Investor Portfolio &amp; Ledger</h2>
+          <p id="portal-mandate-label" class="text-xs text-slate-400 mt-0.5"></p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="showSection('public')" class="text-xs border border-slate-700 px-3 py-2 rounded-lg text-slate-300 hover:text-white">
+            Public Site
+          </button>
+          <button onclick="handleUserLogout()" class="text-xs bg-slate-800 px-3 py-2 rounded-lg text-amber-400 hover:bg-slate-700">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <div id="user-toast" class="hidden mt-5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-300"></div>
+
+      <!-- Balances -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <p class="text-xs text-slate-400 uppercase">Total Portfolio Value</p>
+          <p id="total-balance" class="text-2xl font-bold text-white mt-1">$0</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <p class="text-xs text-slate-400 uppercase">Allocated Capital</p>
+          <p id="invested-balance" class="text-2xl font-bold text-emerald-400 mt-1">$0</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <p class="text-xs text-slate-400 uppercase">Cash Custody</p>
+          <p id="cash-balance" class="text-2xl font-bold text-amber-400 mt-1">$0</p>
+        </div>
+      </div>
+
+      <!-- Deposit / Allocation Request Form -->
+      <div class="mt-8 bg-slate-900 border border-slate-800 rounded-xl p-6 max-w-lg">
+        <h3 class="text-base font-bold text-white">Submit Capital Deposit / Allocation</h3>
+        <p class="text-xs text-slate-400 mt-1">New requests post to your ledger as Pending until verified by an administrator.</p>
+        <form onsubmit="addUserAllocation(event)" class="mt-4 space-y-4">
+          <select id="strategy-select" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white">
+            <option value="Sovereign Treasury Reserve">Sovereign Treasury Reserve</option>
+            <option value="Global Endowment Mandate">Global Endowment Mandate</option>
+            <option value="Asymmetric Capital Growth">Asymmetric Capital Growth</option>
+          </select>
+          <input id="amount-input" type="number" min="500" value="10000" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white" />
+          <button type="submit" class="w-full bg-amber-500 text-slate-950 font-semibold text-sm py-2.5 rounded-lg hover:bg-amber-400">
+            Submit Allocation Request
+          </button>
+        </form>
+      </div>
+
+      <!-- User Ledger Table -->
+      <div class="mt-8 bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto">
+        <div class="px-5 py-4 border-b border-slate-800">
+          <h3 class="text-base font-bold text-white">Personal Transaction Ledger</h3>
+        </div>
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-950 text-xs uppercase text-slate-400">
+            <tr>
+              <th class="px-4 py-3">Ref</th>
+              <th class="px-4 py-3">Date</th>
+              <th class="px-4 py-3">Strategy / Description</th>
+              <th class="px-4 py-3 text-right">Amount</th>
+              <th class="px-4 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body" class="divide-y divide-slate-800"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
+  <!-- ADMIN PANEL -->
+  <section id="admin-section" class="hidden max-w-6xl mx-auto px-5 py-12">
+    <!-- Admin Login Gate -->
+    <div id="admin-login-box" class="max-w-md mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-7">
+      <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Restricted Access</span>
+      <h2 class="text-2xl font-bold text-white mt-1">Administrator Sign In</h2>
+      <p class="text-xs text-slate-400 mt-1">Enter your admin passcode to manage registered users, balances, and settlements.</p>
+      <form onsubmit="unlockAdmin(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs uppercase text-slate-400 mb-1.5">Admin Passcode</label>
+          <input id="admin-passcode" type="password" placeholder="Default: 2026" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+        <p id="admin-error" class="hidden text-xs text-rose-400">Incorrect passcode. Try again.</p>
+        <button type="submit" class="w-full bg-amber-500 text-slate-950 font-semibold text-sm py-2.5 rounded-lg hover:bg-amber-400">
+          Unlock Admin Console
+        </button>
+      </form>
+    </div>
+
+    <!-- Unlocked Admin Dashboard -->
+    <div id="admin-dashboard" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <span class="text-xs text-emerald-400 uppercase font-semibold">● Fiduciary Admin Session Active</span>
+          <h2 class="text-2xl font-bold text-white">Multi-User &amp; Ledger Control Center</h2>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="resetAllData()" class="text-xs border border-slate-700 px-3 py-2 rounded-lg text-slate-300 hover:text-white">
+            Reset Default Data
+          </button>
+          <button onclick="lockAdmin()" class="text-xs bg-slate-800 px-3 py-2 rounded-lg text-amber-400 hover:bg-slate-700">
+            Lock Admin
+          </button>
+        </div>
+      </div>
+
+      <div id="admin-toast" class="hidden mt-5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-300"></div>
+
+      <!-- Select Registered User Bar -->
+      <div class="mt-6 bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase text-amber-400 font-semibold">Registered Investors (<span id="user-count">1</span>)</p>
+          <p id="admin-selected-user-meta" class="text-xs text-slate-400 mt-0.5"></p>
+        </div>
+        <select id="admin-user-select" onchange="selectAdminUser(this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white sm:min-w-[280px]"></select>
+      </div>
+
+      <!-- Admin Forms Grid -->
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Edit Selected User Account & Balances -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+          <h3 class="text-base font-bold text-white">Edit Selected Investor Balances</h3>
+          <form onsubmit="saveUserBalances(event)" class="mt-4 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 uppercase mb-1">Full Name</label>
+                <input id="edit-user-name" type="text" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 uppercase mb-1">Account ID</label>
+                <input id="edit-user-id" type="text" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 uppercase mb-1">Total Value ($)</label>
+                <input id="edit-total" type="number" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 uppercase mb-1">Allocated ($)</label>
+                <input id="edit-invested" type="number" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 uppercase mb-1">Cash Custody ($)</label>
+                <input id="edit-cash" type="number" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+              </div>
+            </div>
+            <button type="submit" class="w-full bg-amber-500 text-slate-950 font-semibold text-sm py-2.5 rounded-lg hover:bg-amber-400">
+              Save Investor Balances
+            </button>
+          </form>
+        </div>
+
+        <!-- Post Manual Ledger Entry to Selected User -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+          <h3 class="text-base font-bold text-white">Post Ledger Entry to Selected User</h3>
+          <form onsubmit="adminAddEntry(event)" class="mt-4 space-y-4">
+            <div>
+              <label class="block text-xs text-slate-400 uppercase mb-1">Description / Mandate</label>
+              <input id="admin-entry-desc" type="text" placeholder="e.g., Wire Deposit Verified" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 uppercase mb-1">Amount ($)</label>
+                <input id="admin-entry-amount" type="number" min="1" placeholder="25000" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 uppercase mb-1">Status</label>
+                <select id="admin-entry-status" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                  <option value="Settled">Settled</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="w-full border border-amber-500/50 bg-amber-500/15 text-amber-300 font-semibold text-sm py-2.5 rounded-lg hover:bg-amber-500 hover:text-slate-950">
+              Post Transaction
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Admin Ledger Manager Table -->
+      <div class="mt-8 bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h3 class="text-base font-bold text-white">Selected User Ledger Transactions</h3>
+          <span class="text-xs text-slate-400">Approve pending requests or remove entries</span>
+        </div>
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-950 text-xs uppercase text-slate-400">
+            <tr>
+              <th class="px-4 py-3">Ref</th>
+              <th class="px-4 py-3">Date</th>
+              <th class="px-4 py-3">Description</th>
+              <th class="px-4 py-3 text-right">Amount</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-ledger-body" class="divide-y divide-slate-800"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
   <footer class="border-t border-slate-800 mt-16 py-8 text-center text-xs text-slate-500">
     MERIDIAN WEALTH MANAGEMENT LLC · Institutional Investment Advisory
   </footer>
 
   <script>
-    let total = 250000;
-    let invested = 210000;
+    const ADMIN_PASSCODE = "2026";
+    const STORAGE_KEY = "meridian_multiuser_v1";
+
+    const DEFAULT_DATA = {
+      users: [
+        {
+          accountId: "MW-40918",
+          name: "Edward Quiroz",
+          email: "demo@meridian.com",
+          password: "demo123",
+          mandate: "Global Endowment Mandate",
+          total: 250000,
+          invested: 210000,
+          cash: 40000,
+          ledger: [
+            { id: "TX-101", date: "2026-12-10", description: "Sovereign Treasury Reserve", amount: 140000, status: "Settled" },
+            { id: "TX-102", date: "2026-12-11", description: "Global Endowment Mandate", amount: 70000, status: "Settled" }
+          ]
+        }
+      ],
+      currentUserEmail: null
+    };
+
+    let appData = loadAppData();
+    let adminSelectedEmail = appData.users[0].email;
+
+    function loadAppData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.users) && parsed.users.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveAppData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+    }
+
+    function getCurrentUser() {
+      if (!appData.currentUserEmail) return null;
+      return appData.users.find((u) => u.email.toLowerCase() === appData.currentUserEmail.toLowerCase()) || null;
+    }
+
+    function getAdminSelectedUser() {
+      return appData.users.find((u) => u.email === adminSelectedEmail) || appData.users[0];
+    }
 
     function showSection(section) {
       document.getElementById("public-section").classList.toggle("hidden", section !== "public");
       document.getElementById("portal-section").classList.toggle("hidden", section !== "portal");
+      document.getElementById("admin-section").classList.toggle("hidden", section !== "admin");
+      renderAll();
       window.scrollTo(0, 0);
     }
 
-    function addAllocation(e) {
+    function openAuth(mode) {
+      showSection("portal");
+      if (!getCurrentUser()) {
+        switchAuthTab(mode);
+      }
+    }
+
+    function switchAuthTab(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("login-form").classList.toggle("hidden", !isLogin);
+      document.getElementById("register-form").classList.toggle("hidden", isLogin);
+      document.getElementById("tab-login").className = isLogin
+        ? "flex-1 pb-3 text-sm font-semibold border-b-2 border-amber-400 text-amber-400"
+        : "flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white";
+      document.getElementById("tab-register").className = !isLogin
+        ? "flex-1 pb-3 text-sm font-semibold border-b-2 border-amber-400 text-amber-400"
+        : "flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white";
+      document.getElementById("login-error").classList.add("hidden");
+      document.getElementById("register-error").classList.add("hidden");
+    }
+
+    function handleUserRegister(e) {
       e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const password = document.getElementById("reg-password").value;
+      const mandate = document.getElementById("reg-mandate").value;
+
+      if (appData.users.some((u) => u.email.toLowerCase() === email)) {
+        const err = document.getElementById("register-error");
+        err.textContent = "An account with this email already exists. Please sign in.";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      const newUser = {
+        accountId: "MW-" + Math.floor(50000 + Math.random() * 49000),
+        name: name,
+        email: email,
+        password: password,
+        mandate: mandate,
+        total: 0,
+        invested: 0,
+        cash: 0,
+        ledger: [
+          {
+            id: "TX-" + Math.floor(100 + Math.random() * 899),
+            date: "2026-12-12",
+            description: "Account Opened — " + mandate,
+            amount: 0,
+            status: "Settled"
+          }
+        ]
+      };
+
+      appData.users.push(newUser);
+      appData.currentUserEmail = newUser.email;
+      adminSelectedEmail = newUser.email;
+      saveAppData();
+      e.target.reset();
+      renderAll();
+    }
+
+    function handleUserLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+
+      const user = appData.users.find(
+        (u) => u.email.toLowerCase() === email && u.password === password
+      );
+
+      if (!user) {
+        const err = document.getElementById("login-error");
+        err.textContent = "Invalid email or password.";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      appData.currentUserEmail = user.email;
+      saveAppData();
+      e.target.reset();
+      renderAll();
+    }
+
+    function handleUserLogout() {
+      appData.currentUserEmail = null;
+      saveAppData();
+      renderAll();
+    }
+
+    function addUserAllocation(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
       const strategy = document.getElementById("strategy-select").value;
       const amount = Number(document.getElementById("amount-input").value);
       if (!amount || amount <= 0) return;
 
-      total += amount;
-      invested += amount;
-      document.getElementById("total-balance").textContent = "$" + total.toLocaleString();
-      document.getElementById("invested-balance").textContent = "$" + invested.toLocaleString();
+      user.ledger.unshift({
+        id: "TX-" + Math.floor(200 + Math.random() * 799),
+        date: "2026-12-12",
+        description: strategy,
+        amount: amount,
+        status: "Pending"
+      });
+      saveAppData();
+      renderAll();
 
-      const row = document.createElement("tr");
-      row.innerHTML = `
-        <td class="px-4 py-3 font-mono text-xs text-amber-400">TX-${Math.floor(103 + Math.random() * 899)}</td>
-        <td class="px-4 py-3 text-white">${strategy}</td>
-        <td class="px-4 py-3 text-right font-semibold">$${amount.toLocaleString()}</td>
-        <td class="px-4 py-3 text-emerald-400 text-xs">Settled</td>
-      `;
-      document.getElementById("ledger-body").prepend(row);
+      const toast = document.getElementById("user-toast");
+      toast.textContent = "Submitted $" + amount.toLocaleString() + " allocation request (" + strategy + "). Awaiting admin settlement.";
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 4000);
     }
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      if (document.getElementById("admin-passcode").value === ADMIN_PASSCODE) {
+        document.getElementById("admin-error").classList.add("hidden");
+        document.getElementById("admin-login-box").classList.add("hidden");
+        document.getElementById("admin-dashboard").classList.remove("hidden");
+        document.getElementById("admin-passcode").value = "";
+        renderAll();
+      } else {
+        document.getElementById("admin-error").classList.remove("hidden");
+      }
+    }
+
+    function lockAdmin() {
+      document.getElementById("admin-dashboard").classList.add("hidden");
+      document.getElementById("admin-login-box").classList.remove("hidden");
+    }
+
+    function selectAdminUser(email) {
+      adminSelectedEmail = email;
+      renderAll();
+    }
+
+    function notifyAdmin(msg) {
+      const toast = document.getElementById("admin-toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3500);
+    }
+
+    function saveUserBalances(e) {
+      e.preventDefault();
+      const u = getAdminSelectedUser();
+      u.name = document.getElementById("edit-user-name").value.trim();
+      u.accountId = document.getElementById("edit-user-id").value.trim();
+      u.total = Number(document.getElementById("edit-total").value) || 0;
+      u.invested = Number(document.getElementById("edit-invested").value) || 0;
+      u.cash = Number(document.getElementById("edit-cash").value) || 0;
+      saveAppData();
+      renderAll();
+      notifyAdmin("Updated balances for " + u.name + " (#" + u.accountId + ").");
+    }
+
+    function adminAddEntry(e) {
+      e.preventDefault();
+      const u = getAdminSelectedUser();
+      const desc = document.getElementById("admin-entry-desc").value.trim();
+      const amount = Number(document.getElementById("admin-entry-amount").value);
+      const status = document.getElementById("admin-entry-status").value;
+      if (!desc || !amount) return;
+
+      u.ledger.unshift({
+        id: "TX-" + Math.floor(300 + Math.random() * 699),
+        date: "2026-12-12",
+        description: desc,
+        amount: amount,
+        status: status
+      });
+      document.getElementById("admin-entry-desc").value = "";
+      document.getElementById("admin-entry-amount").value = "";
+      saveAppData();
+      renderAll();
+      notifyAdmin("Posted transaction to " + u.name + "'s ledger.");
+    }
+
+    function toggleTxStatus(index) {
+      const u = getAdminSelectedUser();
+      const tx = u.ledger[index];
+      tx.status = tx.status === "Pending" ? "Settled" : "Pending";
+      if (tx.status === "Settled" && tx.amount > 0) {
+        u.total += Number(tx.amount);
+        u.invested += Number(tx.amount);
+      }
+      saveAppData();
+      renderAll();
+      notifyAdmin("Updated " + tx.id + " to " + tx.status + ".");
+    }
+
+    function deleteTx(index) {
+      const u = getAdminSelectedUser();
+      const removed = u.ledger.splice(index, 1)[0];
+      saveAppData();
+      renderAll();
+      notifyAdmin("Deleted " + removed.id + ".");
+    }
+
+    function resetAllData() {
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      adminSelectedEmail = appData.users[0].email;
+      saveAppData();
+      renderAll();
+      notifyAdmin("Reset all users and ledgers to default state.");
+    }
+
+    function renderAll() {
+      const currentUser = getCurrentUser();
+      const navBtn = document.getElementById("nav-portal-btn");
+      navBtn.textContent = currentUser ? "My Dashboard" : "Client Sign In";
+
+      // User Portal View
+      document.getElementById("user-auth-box").classList.toggle("hidden", !!currentUser);
+      document.getElementById("user-dashboard").classList.toggle("hidden", !currentUser);
+
+      if (currentUser) {
+        document.getElementById("portal-account-label").textContent =
+          "Account #" + currentUser.accountId + " · " + currentUser.name;
+        document.getElementById("portal-mandate-label").textContent =
+          "Primary Mandate: " + currentUser.mandate + " (" + currentUser.email + ")";
+        document.getElementById("total-balance").textContent = "$" + Number(currentUser.total).toLocaleString();
+        document.getElementById("invested-balance").textContent = "$" + Number(currentUser.invested).toLocaleString();
+        document.getElementById("cash-balance").textContent = "$" + Number(currentUser.cash).toLocaleString();
+
+        const clientBody = document.getElementById("ledger-body");
+        clientBody.innerHTML = "";
+        currentUser.ledger.forEach((tx) => {
+          const badgeClass = tx.status === "Settled"
+            ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/30"
+            : "text-amber-300 bg-amber-500/10 border-amber-500/30";
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td class="px-4 py-3 font-mono text-xs text-amber-400">${tx.id}</td>
+            <td class="px-4 py-3 text-xs text-slate-400">${tx.date}</td>
+            <td class="px-4 py-3 text-white">${tx.description}</td>
+            <td class="px-4 py-3 text-right font-semibold">$${Number(tx.amount).toLocaleString()}</td>
+            <td class="px-4 py-3"><span class="inline-block border px-2 py-0.5 rounded-full text-xs ${badgeClass}">${tx.status}</span></td>
+          `;
+          clientBody.appendChild(row);
+        });
+      }
+
+      // Admin View
+      const selectedUser = getAdminSelectedUser();
+      document.getElementById("user-count").textContent = appData.users.length;
+      document.getElementById("admin-selected-user-meta").textContent =
+        "Managing: " + selectedUser.name + " (" + selectedUser.email + ") · #" + selectedUser.accountId;
+
+      const userSelect = document.getElementById("admin-user-select");
+      userSelect.innerHTML = "";
+      appData.users.forEach((u) => {
+        const opt = document.createElement("option");
+        opt.value = u.email;
+        opt.textContent = u.name + " (" + u.email + ")";
+        if (u.email === selectedUser.email) opt.selected = true;
+        userSelect.appendChild(opt);
+      });
+
+      document.getElementById("edit-user-name").value = selectedUser.name;
+      document.getElementById("edit-user-id").value = selectedUser.accountId;
+      document.getElementById("edit-total").value = selectedUser.total;
+      document.getElementById("edit-invested").value = selectedUser.invested;
+      document.getElementById("edit-cash").value = selectedUser.cash;
+
+      const adminBody = document.getElementById("admin-ledger-body");
+      adminBody.innerHTML = "";
+      selectedUser.ledger.forEach((tx, index) => {
+        const badgeClass = tx.status === "Settled"
+          ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/30"
+          : "text-amber-300 bg-amber-500/10 border-amber-500/30";
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td class="px-4 py-3 font-mono text-xs text-amber-400">${tx.id}</td>
+          <td class="px-4 py-3 text-xs text-slate-400">${tx.date}</td>
+          <td class="px-4 py-3 text-white">${tx.description}</td>
+          <td class="px-4 py-3 text-right font-semibold">$${Number(tx.amount).toLocaleString()}</td>
+          <td class="px-4 py-3"><span class="inline-block border px-2 py-0.5 rounded-full text-xs ${badgeClass}">${tx.status}</span></td>
+          <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+            <button onclick="toggleTxStatus(${index})" class="text-xs border border-slate-700 px-2.5 py-1 rounded text-slate-200 hover:border-amber-400">
+              ${tx.status === "Pending" ? "Approve / Settle" : "Mark Pending"}
+            </button>
+            <button onclick="deleteTx(${index})" class="text-xs border border-rose-500/40 px-2.5 py-1 rounded text-rose-400 hover:bg-rose-500/10">
+              Delete
+            </button>
+          </td>
+        `;
+        adminBody.appendChild(row);
+      });
+    }
+
+    renderAll();
   </script>
 </body>
 </html>
