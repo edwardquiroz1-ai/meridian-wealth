@@ -687,7 +687,9 @@
           <h2 id="dash-name" class="text-2xl font-bold text-white mt-0.5">Investor Name</h2>
           <p id="dash-mandate" class="text-xs text-slate-400 mt-1">Mandate</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openAccountTxModal('deposit')" class="text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2 rounded-xl transition">+ Deposit</button>
+          <button type="button" onclick="openAccountTxModal('withdraw')" class="text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl transition">Withdraw</button>
           <button type="button" onclick="refreshFromCloud()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-xl border border-slate-700">Refresh Balance</button>
           <button type="button" onclick="handleClientLogout()" class="text-xs bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 px-3.5 py-2 rounded-xl border border-rose-500/30">Sign Out</button>
         </div>
@@ -706,6 +708,10 @@
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
           <p class="text-xs text-slate-400 uppercase tracking-wider">Available Cash</p>
           <p id="dash-cash" class="text-2xl font-bold text-amber-400 mt-2">$0.00</p>
+          <div class="flex gap-2 mt-3">
+            <button type="button" onclick="openAccountTxModal('deposit')" class="text-[11px] bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-semibold px-2.5 py-1 rounded-lg transition">Deposit Funds</button>
+            <button type="button" onclick="openAccountTxModal('withdraw')" class="text-[11px] bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold px-2.5 py-1 rounded-lg transition">Withdraw Cash</button>
+          </div>
         </div>
       </div>
 
@@ -743,6 +749,67 @@
       </div>
     </div>
   </section>
+
+  <!-- USER ACCOUNT DEPOSIT & WITHDRAW MODAL -->
+  <div id="account-tx-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2.5 py-0.5 rounded-full">Account Treasury</span>
+          <h3 id="tx-modal-title" class="text-lg font-bold text-white mt-2">Deposit or Withdraw Funds</h3>
+        </div>
+        <button type="button" onclick="closeAccountTxModal()" class="text-slate-400 hover:text-white text-lg leading-none px-2 py-1">&times;</button>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <button type="button" id="tx-mode-deposit" onclick="setAccountTxMode('deposit')" class="py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">Deposit</button>
+        <button type="button" id="tx-mode-withdraw" onclick="setAccountTxMode('withdraw')" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">Withdraw</button>
+      </div>
+
+      <!-- Deposit Form -->
+      <form id="account-deposit-form" onsubmit="submitAccountDeposit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Funding Method</label>
+          <select id="acct-dep-method" onchange="updateDepositRailHint()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400"></select>
+        </div>
+        <div id="acct-dep-rail-box" class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5">
+          <p class="text-[10px] uppercase tracking-wider text-slate-500">Selected Settlement Instructions</p>
+          <p id="acct-dep-rail-details" class="text-xs text-slate-200 break-all"></p>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Deposit Amount ($ USD)</label>
+          <input id="acct-dep-amount" type="number" step="0.01" min="1" required placeholder="5000.00" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400" />
+        </div>
+        <p id="acct-dep-error" class="hidden text-xs text-rose-400"></p>
+        <p id="acct-dep-success" class="hidden text-xs text-emerald-400"></p>
+        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition">
+          Submit Deposit Notice
+        </button>
+      </form>
+
+      <!-- Withdraw Form -->
+      <form id="account-withdraw-form" onsubmit="submitAccountWithdraw(event)" class="hidden space-y-3">
+        <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs">
+          <span class="text-slate-400">Available Cash Balance</span>
+          <span id="acct-wd-available" class="font-mono font-bold text-amber-400">$0.00</span>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Withdrawal Amount ($ USD)</label>
+          <input id="acct-wd-amount" type="number" step="0.01" min="1" required placeholder="1000.00" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Payout Destination (Bank Wire, Wallet, or Account)</label>
+          <textarea id="acct-wd-dest" rows="2" required placeholder="Enter receiving bank details or wallet address" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+        <p id="acct-wd-error" class="hidden text-xs text-rose-400"></p>
+        <p id="acct-wd-success" class="hidden text-xs text-emerald-400"></p>
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition">
+          Request Withdrawal
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- ADMIN CONSOLE SECTION -->
   <section id="admin-section" class="hidden max-w-6xl mx-auto px-5 py-10 flex-1 w-full">
@@ -1020,13 +1087,165 @@
     function handleInvestNow() {
       showSection("portal");
       if (currentUserEmail) {
-        setTimeout(function () {
-          var box = document.getElementById("portal-funding-box");
-          if (box) box.scrollIntoView({ behavior: "smooth" });
-        }, 60);
+        openAccountTxModal("deposit");
       } else {
         switchAuthTab("register");
       }
+    }
+
+    function getCurrentSignedInUser() {
+      if (!currentUserEmail) return null;
+      return appData.users.find(function (u) {
+        return u.email.toLowerCase() === currentUserEmail.toLowerCase();
+      }) || null;
+    }
+
+    function openAccountTxModal(mode) {
+      var user = getCurrentSignedInUser();
+      if (!user) {
+        showSection("portal");
+        return;
+      }
+
+      var sel = document.getElementById("acct-dep-method");
+      var opts = "";
+      for (var i = 0; i < appData.paymentMethods.length; i++) {
+        var pm = appData.paymentMethods[i];
+        opts += '<option value="' + i + '">' + pm.title + ' (' + pm.network + ')</option>';
+      }
+      sel.innerHTML = opts || '<option value="0">Standard Institutional Rail</option>';
+      updateDepositRailHint();
+
+      document.getElementById("acct-wd-available").textContent = formatMoney(user.cash);
+      document.getElementById("acct-dep-amount").value = "";
+      document.getElementById("acct-wd-amount").value = "";
+      document.getElementById("acct-wd-dest").value = "";
+      document.getElementById("acct-dep-error").classList.add("hidden");
+      document.getElementById("acct-dep-success").classList.add("hidden");
+      document.getElementById("acct-wd-error").classList.add("hidden");
+      document.getElementById("acct-wd-success").classList.add("hidden");
+
+      setAccountTxMode(mode === "withdraw" ? "withdraw" : "deposit");
+      document.getElementById("account-tx-modal").classList.remove("hidden");
+    }
+
+    function closeAccountTxModal() {
+      document.getElementById("account-tx-modal").classList.add("hidden");
+    }
+
+    function setAccountTxMode(mode) {
+      var isDep = (mode === "deposit");
+      document.getElementById("tx-modal-title").textContent = isDep ? "Deposit Funds to Account" : "Withdraw Funds from Account";
+      document.getElementById("account-deposit-form").classList.toggle("hidden", !isDep);
+      document.getElementById("account-withdraw-form").classList.toggle("hidden", isDep);
+
+      document.getElementById("tx-mode-deposit").className = isDep
+        ? "py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition"
+        : "py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
+      document.getElementById("tx-mode-withdraw").className = !isDep
+        ? "py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition"
+        : "py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
+    }
+
+    function updateDepositRailHint() {
+      var idx = Number(document.getElementById("acct-dep-method").value) || 0;
+      var pm = appData.paymentMethods[idx];
+      var hintEl = document.getElementById("acct-dep-rail-details");
+      hintEl.textContent = pm ? pm.details : "Contact treasury for official settlement details.";
+    }
+
+    async function submitAccountDeposit(e) {
+      e.preventDefault();
+      var errEl = document.getElementById("acct-dep-error");
+      var okEl = document.getElementById("acct-dep-success");
+      errEl.classList.add("hidden");
+      okEl.classList.add("hidden");
+
+      var amount = parseFloat(document.getElementById("acct-dep-amount").value);
+      if (isNaN(amount) || amount <= 0) {
+        errEl.textContent = "Enter a valid deposit amount greater than $0.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      var idx = Number(document.getElementById("acct-dep-method").value) || 0;
+      var pm = appData.paymentMethods[idx];
+      var railName = pm ? pm.title : "Institutional Rail";
+
+      await loadFromCloud();
+      var user = getCurrentSignedInUser();
+      if (!user) return;
+
+      if (!Array.isArray(user.ledger)) user.ledger = [];
+      user.ledger.push({
+        id: "DEP-" + Math.floor(1000 + Math.random() * 9000),
+        date: new Date().toISOString().slice(0, 10),
+        desc: "Client Deposit (" + railName + ")",
+        status: "Pending",
+        amount: amount
+      });
+
+      await saveToCloud();
+      renderPortal();
+      if (adminUnlocked) renderAdmin();
+
+      document.getElementById("acct-dep-amount").value = "";
+      okEl.textContent = "Deposit notice for " + formatMoney(amount) + " logged as Pending for T+0 treasury verification.";
+      okEl.classList.remove("hidden");
+    }
+
+    async function submitAccountWithdraw(e) {
+      e.preventDefault();
+      var errEl = document.getElementById("acct-wd-error");
+      var okEl = document.getElementById("acct-wd-success");
+      errEl.classList.add("hidden");
+      okEl.classList.add("hidden");
+
+      var amount = parseFloat(document.getElementById("acct-wd-amount").value);
+      var dest = document.getElementById("acct-wd-dest").value.trim();
+
+      if (isNaN(amount) || amount <= 0) {
+        errEl.textContent = "Enter a valid withdrawal amount greater than $0.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!dest) {
+        errEl.textContent = "Provide a receiving bank or wallet destination.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      await loadFromCloud();
+      var user = getCurrentSignedInUser();
+      if (!user) return;
+
+      var currentCash = Number(user.cash) || 0;
+      if (amount > currentCash) {
+        errEl.textContent = "Insufficient available cash (" + formatMoney(currentCash) + " available).";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      user.cash = Number((currentCash - amount).toFixed(2));
+      user.total = Number(((Number(user.total) || 0) - amount).toFixed(2));
+      if (!Array.isArray(user.ledger)) user.ledger = [];
+      user.ledger.push({
+        id: "WDR-" + Math.floor(1000 + Math.random() * 9000),
+        date: new Date().toISOString().slice(0, 10),
+        desc: "Withdrawal to " + dest,
+        status: "Pending",
+        amount: -amount
+      });
+
+      await saveToCloud();
+      renderPortal();
+      if (adminUnlocked) renderAdmin();
+
+      document.getElementById("acct-wd-available").textContent = formatMoney(user.cash);
+      document.getElementById("acct-wd-amount").value = "";
+      document.getElementById("acct-wd-dest").value = "";
+      okEl.textContent = "Withdrawal of " + formatMoney(amount) + " submitted and logged as Pending.";
+      okEl.classList.remove("hidden");
     }
 
     function normalizeAppData(raw) {
@@ -1568,9 +1787,7 @@
       var authCard = document.getElementById("portal-auth-card");
       var dash = document.getElementById("portal-dashboard");
 
-      var user = currentUserEmail
-        ? appData.users.find(function (u) { return u.email.toLowerCase() === currentUserEmail.toLowerCase(); })
-        : null;
+      var user = getCurrentSignedInUser();
 
       if (!user) {
         navBtn.textContent = "Client Sign In";
@@ -1659,7 +1876,7 @@
       if (isNaN(amount) || amount <= 0) return;
 
       await loadFromCloud();
-      var user = appData.users.find(function (u) { return u.email.toLowerCase() === currentUserEmail.toLowerCase(); });
+      var user = getCurrentSignedInUser();
       if (!user) return;
 
       user.ledger.push({
@@ -1698,8 +1915,11 @@
 
     function getBotReply(q) {
       var text = (q || "").toLowerCase();
+      if (text.indexOf("withdraw") !== -1 || text.indexOf("cash out") !== -1 || text.indexOf("payout") !== -1) {
+        return "Sign in to your Client Portal and tap Withdraw to request a payout from your Available Cash balance to your bank or wallet.";
+      }
       if (text.indexOf("fund") !== -1 || text.indexOf("pay") !== -1 || text.indexOf("wire") !== -1 || text.indexOf("deposit") !== -1 || text.indexOf("t+0") !== -1) {
-        return "Sign in to your Client Portal and tap any card under Approved Funding & Payment Methods to copy our Fedwire, SWIFT GPI, or ERC-20 T+0 settlement instructions and log a pending deposit.";
+        return "Sign in to your Client Portal and tap Deposit or any card under Approved Funding & Payment Methods to copy our Fedwire, SWIFT GPI, or ERC-20 T+0 settlement instructions and log a pending deposit.";
       }
       if (text.indexOf("forex") !== -1 || text.indexOf("fx") !== -1 || text.indexOf("trading") !== -1 || text.indexOf("analysis") !== -1 || text.indexOf("gold") !== -1) {
         return "Scroll to the Live Forex & Multi-Asset Trading Analysis desk at the bottom of our profile page for real-time EUR/USD, GBP/USD, USD/JPY, Gold, and BTC technical signals and order-flow readings.";
@@ -1747,12 +1967,10 @@
       }
       document.getElementById("live-advisor-bar").classList.add("hidden");
       document.getElementById("live-advisor-form").classList.remove("hidden");
-      if (currentUserEmail) {
-        var user = appData.users.find(function (u) { return u.email.toLowerCase() === currentUserEmail.toLowerCase(); });
-        if (user) {
-          document.getElementById("advisor-req-name").value = user.name;
-          document.getElementById("advisor-req-contact").value = user.email;
-        }
+      var user = getCurrentSignedInUser();
+      if (user) {
+        document.getElementById("advisor-req-name").value = user.name;
+        document.getElementById("advisor-req-contact").value = user.email;
       }
     }
 
