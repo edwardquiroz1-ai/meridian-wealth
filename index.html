@@ -3,8 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meridian Wealth Management | Global Institutional Custody &amp; Advisory</title>
+  <title>Space Wealth Management | Corporate Profile, Institutional Custody &amp; Live Trading Desk</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 34s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+  </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-400 selection:text-slate-950">
 
@@ -18,93 +32,186 @@
     <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-3">
       <div class="cursor-pointer flex items-center gap-3" onclick="showSection('public')">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-base shadow-lg shadow-amber-500/20">
-          M
+          S
         </div>
         <div>
-          <span class="text-base sm:text-lg font-bold tracking-tight text-white block leading-none">MERIDIAN</span>
+          <span class="text-base sm:text-lg font-bold tracking-tight text-white block leading-none">SPACE</span>
           <span class="block text-[10px] tracking-[0.25em] text-amber-400 uppercase mt-1">Wealth Management</span>
         </div>
       </div>
       <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="showSection('public')" class="text-xs sm:text-sm text-slate-300 hover:text-white px-2.5 py-1.5 transition">Overview &amp; Heritage</button>
+        <button onclick="showSection('public')" class="text-xs sm:text-sm text-slate-300 hover:text-white px-2 py-1.5 transition">Profile &amp; Desk</button>
+        <button onclick="jumpToTradingDesk()" class="hidden md:inline-block text-xs sm:text-sm text-amber-400 hover:text-amber-300 px-2 py-1.5 transition">Live FX Analysis</button>
         <button id="nav-portal-btn" onclick="showSection('portal')" class="text-xs sm:text-sm bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-1.5 rounded-lg border border-slate-700 transition">Client Sign In</button>
         <button onclick="showSection('admin')" class="text-xs sm:text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-3.5 py-1.5 rounded-lg transition shadow-sm">Admin</button>
       </div>
     </div>
   </header>
 
-  <!-- PUBLIC OVERVIEW & HERITAGE SECTION -->
+  <!-- PUBLIC CORPORATE PROFILE, OVERVIEW & LIVE FOREX TRADING ANALYSIS -->
   <main id="public-section" class="flex-1">
-    <!-- Hero Banner with High-Definition Financial District Backdrop -->
-    <div class="relative overflow-hidden border-b border-slate-800/80">
+
+    <!-- FRONT CORPORATE PROFILE PAGE: SPACE WEALTH MANAGEMENT -->
+    <section class="relative overflow-hidden border-b border-slate-800/90">
       <img
         src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=90"
-        alt="Global Financial District Skyline"
+        alt="Space Wealth Management Global Headquarters"
         class="absolute inset-0 w-full h-full object-cover opacity-25"
       />
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/55"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/90 to-slate-950"></div>
 
-      <div class="relative max-w-6xl mx-auto px-5 py-16 sm:py-24 grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7">
-          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3.5 py-1.5 rounded-full mb-6">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-            Sovereign, Institutional &amp; Private Client Advisory
-          </span>
-          <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight mb-5">
-            Institutional Capital Stewardship Across Global Markets.
-          </h1>
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-4 max-w-2xl">
-            Meridian Wealth Management engineers multi-asset institutional portfolios, segregated global custody accounts, and T+0 instant treasury settlement rails for family offices, endowments, corporations, and ultra-high-net-worth investors.
-          </p>
-          <p class="text-slate-400 text-sm leading-relaxed mb-8 max-w-xl">
-            Backed by quantitative risk architecture across New York, Zurich, London, and Singapore, every client mandate combines real-time Net Asset Value (NAV) transparency with direct access to dedicated senior portfolio advisors.
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <button onclick="showSection('portal')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-6 py-3.5 rounded-xl text-sm shadow-lg shadow-amber-500/20 transition">
-              Access Investor Portal
-            </button>
-            <button onclick="openRegisterTab()" class="bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 font-medium px-6 py-3.5 rounded-xl text-sm transition">
-              Open Client Account
-            </button>
-          </div>
-        </div>
+      <div class="relative max-w-6xl mx-auto px-5 pt-12 pb-16 sm:pt-16 sm:pb-20 space-y-12">
 
-        <!-- Featured Portfolio Visual Card -->
-        <div class="lg:col-span-5">
-          <div class="bg-slate-900/95 backdrop-blur-md border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
-            <img
-              src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1400&q=90"
-              alt="Real-Time Institutional Market Terminal"
-              class="w-full h-48 object-cover border-b border-slate-800"
-            />
-            <div class="p-6 space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="text-xs uppercase tracking-wider text-slate-400">Institutional Flagship</span>
-                <span class="text-xs font-semibold text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-2.5 py-0.5 rounded-full">Segregated Custody</span>
+        <!-- Executive Profile Header Card -->
+        <div class="bg-slate-900/85 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3.5 py-1.5 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  Official Corporate Profile &bull; Est. 2008
+                </span>
+                <span class="text-xs text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 rounded-full font-medium">
+                  SEC / FINMA Institutional Standards
+                </span>
               </div>
-              <p class="text-lg font-bold text-white">Global Endowment &amp; Treasury Mandate</p>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Multi-currency liquidity management integrating G10 sovereign bills, institutional global equities, private infrastructure credit, and instant T+0 wire and digital asset settlement.
+
+              <div>
+                <p class="text-xs uppercase tracking-[0.28em] text-amber-400 font-semibold mb-1.5">Institutional Wealth &amp; Capital Advisory</p>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                  Space Wealth Management
+                </h1>
+              </div>
+
+              <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                Space Wealth Management is a premier global investment advisory, multi-asset custody, and institutional FX liquidity firm serving family offices, sovereign endowments, corporate treasuries, and private wealth clients across 42+ jurisdictions.
               </p>
-              <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800 text-center">
-                <div>
-                  <p class="text-[11px] text-slate-500">Total AUM</p>
-                  <p class="text-sm font-bold text-white">$14.2B+</p>
+
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Headquartered across major financial hubs in New York, Zurich, London, and Singapore, our firm combines segregated client custody, quantitative macro trading execution, and T+0 instant global settlement.
+              </p>
+
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="showSection('portal')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm shadow-lg shadow-amber-500/20 transition">
+                  Access Investor Portal
+                </button>
+                <button onclick="openRegisterTab()" class="bg-slate-950 hover:bg-slate-800 text-white border border-slate-700 font-semibold px-6 py-3.5 rounded-xl text-sm transition">
+                  Open Client Account
+                </button>
+                <button onclick="jumpToTradingDesk()" class="bg-slate-800/80 hover:bg-slate-800 text-amber-300 border border-amber-400/30 font-semibold px-5 py-3.5 rounded-xl text-sm transition">
+                  View Live FX Analysis &darr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Corporate Profile Visual & Credentials Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div class="relative h-56">
+                  <img
+                    src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=1400&q=90"
+                    alt="Space Wealth Management Corporate Tower"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+                  <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                    <div>
+                      <span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold block">Global Headquarters</span>
+                      <p class="text-base font-bold text-white">Space Wealth Tower &bull; Financial District</p>
+                    </div>
+                    <span class="text-xs font-bold bg-amber-500 text-slate-950 px-2.5 py-1 rounded-lg">$14.2B+ AUM</span>
+                  </div>
                 </div>
-                <div>
-                  <p class="text-[11px] text-slate-500">Settlement</p>
-                  <p class="text-sm font-bold text-amber-400">T+0 Instant</p>
+
+                <div class="p-5 space-y-3 text-xs">
+                  <div class="flex items-center justify-between py-1.5 border-b border-slate-800/80">
+                    <span class="text-slate-400">Legal Entity</span>
+                    <span class="text-white font-semibold">Space Wealth Management LLC</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1.5 border-b border-slate-800/80">
+                    <span class="text-slate-400">Primary Domain</span>
+                    <span class="text-amber-400 font-mono">spacewealth.online</span>
+                  </div>
+                  <div class="flex items-center justify-between py-1.5 border-b border-slate-800/80">
+                    <span class="text-slate-400">Custody Structure</span>
+                    <span class="text-emerald-400 font-semibold">100% Segregated Client Accounts</span>
+                  </div>
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="text-slate-400">Clearing &amp; Settlement</span>
+                    <span class="text-white font-semibold">T+0 Fedwire / SWIFT GPI / ERC-20</span>
+                  </div>
                 </div>
-                <div>
-                  <p class="text-[11px] text-slate-500">Jurisdictions</p>
-                  <p class="text-sm font-bold text-white">42+</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Company Photo Gallery Inside Front Profile -->
+          <div class="mt-10 pt-8 border-t border-slate-800/90">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-amber-400">Inside Space Wealth Management</p>
+                <h2 class="text-lg sm:text-xl font-bold text-white mt-0.5">Executive Offices, Institutional Trading Floor &amp; Advisory Suites</h2>
+              </div>
+              <span class="text-xs text-slate-400">New York &bull; Zurich &bull; London &bull; Singapore</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="group relative rounded-2xl overflow-hidden border border-slate-800 h-48">
+                <img
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=90"
+                  alt="Space Wealth Executive Boardroom"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+                <div class="absolute bottom-3 left-3.5 right-3.5">
+                  <p class="text-xs font-bold text-white">Investment Committee Suite</p>
+                  <p class="text-[11px] text-amber-400">Portfolio Strategy &amp; Risk Governance</p>
+                </div>
+              </div>
+
+              <div class="group relative rounded-2xl overflow-hidden border border-slate-800 h-48">
+                <img
+                  src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=90"
+                  alt="Space Wealth Institutional FX Trading Desk"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+                <div class="absolute bottom-3 left-3.5 right-3.5">
+                  <p class="text-xs font-bold text-white">Global FX &amp; Macro Desk</p>
+                  <p class="text-[11px] text-amber-400">24/7 Multi-Currency Liquidity</p>
+                </div>
+              </div>
+
+              <div class="group relative rounded-2xl overflow-hidden border border-slate-800 h-48">
+                <img
+                  src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=90"
+                  alt="Space Wealth Private Client Advisory Team"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+                <div class="absolute bottom-3 left-3.5 right-3.5">
+                  <p class="text-xs font-bold text-white">Private Wealth Partners</p>
+                  <p class="text-[11px] text-amber-400">Dedicated Fiduciary Specialists</p>
+                </div>
+              </div>
+
+              <div class="group relative rounded-2xl overflow-hidden border border-slate-800 h-48">
+                <img
+                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=90"
+                  alt="Space Wealth Zurich and London Vault Operations"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+                <div class="absolute bottom-3 left-3.5 right-3.5">
+                  <p class="text-xs font-bold text-white">Custody &amp; Clearing Operations</p>
+                  <p class="text-[11px] text-amber-400">Segregated Institutional Vaults</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- Institutional Key Performance Strip -->
     <div class="bg-slate-900/80 border-b border-slate-800/80">
@@ -208,59 +315,6 @@
       </div>
     </div>
 
-    <!-- Global Financial Centers HD Visual Showcase -->
-    <div class="max-w-6xl mx-auto px-5 pb-16">
-      <div class="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-amber-400">Global Custody &amp; Execution Network</p>
-            <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Four Primary Institutional Clearing Desks</h3>
-          </div>
-          <p class="text-xs text-slate-400 max-w-md">
-            Continuous 24-hour market coverage across Americas, EMEA, and APAC time zones ensures uninterrupted trade settlement and treasury support.
-          </p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="relative rounded-2xl overflow-hidden border border-slate-800 h-52 group">
-            <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=900&q=90" alt="New York Financial Desk" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-              <p class="text-xs font-bold text-white">New York</p>
-              <p class="text-[11px] text-amber-400">Americas Treasury &amp; Fedwire Hub</p>
-            </div>
-          </div>
-
-          <div class="relative rounded-2xl overflow-hidden border border-slate-800 h-52 group">
-            <img src="https://images.unsplash.com/photo-1515488764276-beab7607c1e6?auto=format&fit=crop&w=900&q=90" alt="Zurich Private Custody" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-              <p class="text-xs font-bold text-white">Zurich</p>
-              <p class="text-[11px] text-amber-400">Sovereign Custody &amp; Wealth Desk</p>
-            </div>
-          </div>
-
-          <div class="relative rounded-2xl overflow-hidden border border-slate-800 h-52 group">
-            <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=90" alt="London Institutional Markets" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-              <p class="text-xs font-bold text-white">London</p>
-              <p class="text-[11px] text-amber-400">EMEA Fixed Income &amp; FX Clearing</p>
-            </div>
-          </div>
-
-          <div class="relative rounded-2xl overflow-hidden border border-slate-800 h-52 group">
-            <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=90" alt="Singapore APAC Hub" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-              <p class="text-xs font-bold text-white">Singapore</p>
-              <p class="text-[11px] text-amber-400">APAC Digital Settlement &amp; Growth</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- Institutional Heritage & History Timeline -->
     <div class="bg-slate-900/50 border-y border-slate-800/80 py-16">
       <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-12 gap-10 items-start">
@@ -268,13 +322,20 @@
           <p class="text-xs font-semibold uppercase tracking-widest text-amber-400">Our Heritage &amp; Track Record</p>
           <h2 class="text-2xl sm:text-3xl font-bold text-white">Nearly Two Decades of Fiduciary Stewardship</h2>
           <p class="text-sm text-slate-400 leading-relaxed">
-            Founded in 2008 to bring institutional-grade risk discipline and segregated custody transparency to family offices, endowments, and private investors worldwide, Meridian has scaled to over $14.2B in Assets Under Management across every major market cycle.
+            Founded in 2008 to bring institutional-grade risk discipline and segregated custody transparency to family offices, endowments, and private investors worldwide, Space Wealth Management has scaled to over $14.2B in Assets Under Management across every major market cycle.
           </p>
-          <img
-            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=90"
-            alt="Meridian Executive Advisory Boardroom"
-            class="w-full h-52 object-cover rounded-2xl border border-slate-800 mt-4 shadow-lg"
-          />
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <img
+              src="https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=800&q=90"
+              alt="New York Desk"
+              class="w-full h-36 object-cover rounded-xl border border-slate-800"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1515488764276-beab7607c1e6?auto=format&fit=crop&w=800&q=90"
+              alt="Zurich Desk"
+              class="w-full h-36 object-cover rounded-xl border border-slate-800"
+            />
+          </div>
         </div>
 
         <div class="lg:col-span-7 space-y-4">
@@ -312,6 +373,139 @@
         </div>
       </div>
     </div>
+
+    <!-- LIVE FOREX & INSTITUTIONAL TRADING ANALYSIS TERMINAL (BELOW THE WEBSITE) -->
+    <section id="live-trading-analysis" class="bg-slate-950 border-t border-slate-800">
+      <!-- Live Rolling FX & Macro Ticker Tape -->
+      <div class="bg-slate-900 border-b border-slate-800 overflow-hidden py-2.5">
+        <div id="fx-ticker-track" class="animate-ticker gap-8 px-4 text-xs font-mono"></div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-5 py-16 space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 rounded-full mb-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              Live Institutional FX &amp; Macro Desk
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">Real-Time Forex &amp; Multi-Asset Trading Analysis</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Continuous algorithmic liquidity readings, institutional order-flow bias, and technical oscillator signals updated every few seconds.
+            </p>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] uppercase tracking-wider text-slate-500">Desk Session Feed</p>
+            <p id="fx-last-updated" class="text-xs font-mono text-amber-400 mt-0.5">Streaming Live...</p>
+          </div>
+        </div>
+
+        <!-- Interactive Pair Selector Tabs -->
+        <div id="fx-pair-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+
+        <!-- Main Trading Chart + Technical Readings Grid -->
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Left 8 Cols: Live Price Chart & Institutional Signal Breakdown -->
+          <div class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <h3 id="fx-active-pair" class="text-xl font-bold text-white font-mono">EUR / USD</h3>
+                  <span id="fx-active-name" class="text-xs text-slate-400">Euro / U.S. Dollar Spot</span>
+                </div>
+                <div class="flex items-baseline gap-3 mt-1">
+                  <span id="fx-active-price" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">1.0894</span>
+                  <span id="fx-active-change" class="text-xs font-mono font-bold text-emerald-400">+0.42% (+45 pips)</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span id="fx-signal-badge" class="text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  STRONG BUY
+                </span>
+              </div>
+            </div>
+
+            <!-- Live SVG Candlestick & Trend Visualization -->
+            <div class="bg-slate-950 border border-slate-800/90 rounded-xl p-4">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 font-mono mb-2">
+                <span>H1 / H4 INSTITUTIONAL LIQUIDITY STRUCTURE</span>
+                <span id="fx-range-label">24H Range: 1.0842 — 1.0912</span>
+              </div>
+              <svg id="fx-chart-svg" viewBox="0 0 640 210" class="w-full h-48 overflow-visible"></svg>
+            </div>
+
+            <!-- Institutional Desk Commentary -->
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-1.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Space Wealth Quantitative Desk Note</p>
+              <p id="fx-desk-commentary" class="text-xs text-slate-300 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Right 4 Cols: Technical Oscillators, Pivot Levels & Order Flow -->
+          <div class="lg:col-span-4 space-y-5">
+            <!-- Technical Indicators -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3.5">
+              <h4 class="text-sm font-bold text-white">Technical Oscillator Readings</h4>
+              <div class="space-y-2.5 text-xs">
+                <div class="flex items-center justify-between py-1.5 border-b border-slate-800">
+                  <span class="text-slate-400">RSI (14) Momentum</span>
+                  <span id="fx-rsi" class="font-mono font-bold text-emerald-400">61.8 &bull; Bullish</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5 border-b border-slate-800">
+                  <span class="text-slate-400">MACD (12, 26, 9)</span>
+                  <span id="fx-macd" class="font-mono font-bold text-emerald-400">+0.0018 &bull; Crossover</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5 border-b border-slate-800">
+                  <span class="text-slate-400">200-EMA Trend Bias</span>
+                  <span id="fx-ema" class="font-mono font-bold text-amber-400">Above Support</span>
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-slate-400">ATR Volatility</span>
+                  <span id="fx-atr" class="font-mono font-bold text-slate-200">68 Pips (Normal)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Key Institutional Support & Resistance -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+              <h4 class="text-sm font-bold text-white">Key Institutional Levels</h4>
+              <div class="grid grid-cols-2 gap-2.5 text-xs font-mono">
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                  <p class="text-[10px] text-slate-500">RESISTANCE R2</p>
+                  <p id="fx-r2" class="text-rose-400 font-bold mt-0.5">1.0945</p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                  <p class="text-[10px] text-slate-500">RESISTANCE R1</p>
+                  <p id="fx-r1" class="text-rose-300 font-bold mt-0.5">1.0918</p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                  <p class="text-[10px] text-slate-500">SUPPORT S1</p>
+                  <p id="fx-s1" class="text-emerald-300 font-bold mt-0.5">1.0860</p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                  <p class="text-[10px] text-slate-500">SUPPORT S2</p>
+                  <p id="fx-s2" class="text-emerald-400 font-bold mt-0.5">1.0825</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Institutional Order-Flow Sentiment Bar -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-white">Institutional Order Flow</span>
+                <span id="fx-flow-label" class="font-mono text-emerald-400 font-bold">68% Long / 32% Short</span>
+              </div>
+              <div class="w-full h-2.5 bg-rose-500/40 rounded-full overflow-hidden flex">
+                <div id="fx-flow-bar" class="bg-emerald-400 h-full transition-all duration-500" style="width: 68%"></div>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                Aggregated interbank liquidity positioning across New York &amp; London clearing desks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- CLIENT PORTAL SECTION -->
@@ -373,7 +567,7 @@
     <div id="portal-dashboard" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-6">
         <div>
-          <span id="dash-account-id" class="text-xs font-mono text-amber-400">MW-00000</span>
+          <span id="dash-account-id" class="text-xs font-mono text-amber-400">SW-00000</span>
           <h2 id="dash-name" class="text-2xl font-bold text-white mt-0.5">Investor Name</h2>
           <p id="dash-mandate" class="text-xs text-slate-400 mt-1">Mandate</p>
         </div>
@@ -454,7 +648,7 @@
     <div id="admin-workspace" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-6">
         <div>
-          <h2 class="text-xl font-bold text-white">Global Client &amp; Treasury Administration</h2>
+          <h2 class="text-xl font-bold text-white">Space Wealth Treasury &amp; Client Administration</h2>
           <p class="text-xs text-slate-400 mt-0.5">Changes sync automatically to all connected investor dashboards</p>
         </div>
         <div class="flex gap-2">
@@ -600,7 +794,7 @@
         <div class="flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <div>
-            <p class="text-xs font-bold text-white">Meridian Client Concierge</p>
+            <p class="text-xs font-bold text-white">Space Wealth Client Concierge</p>
             <p class="text-[10px] text-slate-400">Automated Desk + Live Senior Advisor Handoff</p>
           </div>
         </div>
@@ -610,7 +804,7 @@
       <!-- Messages Area -->
       <div id="chatbot-messages" class="p-4 space-y-3 h-64 overflow-y-auto text-xs bg-slate-900/95">
         <div class="bg-slate-800 text-slate-200 rounded-2xl rounded-tl-none p-3 leading-relaxed">
-          Welcome to Meridian Wealth Management ($14.2B+ AUM). Ask any question below, or connect directly with a real senior advisor after our instant response.
+          Welcome to Space Wealth Management ($14.2B+ AUM). Ask any question below, or connect directly with a real senior advisor after our instant response.
         </div>
       </div>
 
@@ -639,7 +833,7 @@
       <!-- Quick Prompt Chips -->
       <div class="px-3 py-2 bg-slate-950/70 border-t border-slate-800 flex flex-wrap gap-1.5">
         <button onclick="askBot('How do I fund my account?')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-full">T+0 Funding Rails</button>
-        <button onclick="askBot('Tell me about Meridian AUM & history')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-full">$14.2B+ AUM</button>
+        <button onclick="askBot('Tell me about Space Wealth AUM & history')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-full">$14.2B+ AUM</button>
         <button onclick="openLiveAdvisorForm()" class="text-[11px] bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-full">Live Advisor</button>
       </div>
 
@@ -660,7 +854,7 @@
 
   <!-- Footer -->
   <footer class="border-t border-slate-800 py-8 px-5 text-center text-xs text-slate-500">
-    MERIDIAN WEALTH MANAGEMENT LLC &bull; $14.2B+ AUM &bull; Institutional Custody &amp; T+0 Settlement &bull; Est. 2008
+    SPACE WEALTH MANAGEMENT LLC &bull; spacewealth.online &bull; $14.2B+ AUM &bull; Institutional Custody &amp; T+0 Settlement &bull; Est. 2008
   </footer>
 
   <script>
@@ -673,34 +867,19 @@
     const LOCAL_CACHE_KEY = "meridian_cloud_cache_v2";
 
     const DEFAULT_DATA = {
-      users: [
-        {
-          accountId: "MW-40918",
-          name: "Edward Quiroz",
-          email: "demo@meridian.com",
-          password: "demo123",
-          mandate: "Global Endowment Mandate",
-          total: 250000,
-          invested: 210000,
-          cash: 40000,
-          ledger: [
-            { id: "TX-101", date: "2026-12-10", desc: "Initial Institutional Wire", status: "Settled", amount: 250000 },
-            { id: "TX-102", date: "2026-12-11", desc: "Global Sovereign Allocation", status: "Settled", amount: -210000 }
-          ]
-        }
-      ],
+      users: [],
       paymentMethods: [
         {
           id: "PM-1",
           title: "Institutional USD Wire Transfer",
           network: "Fedwire / SWIFT GPI (T+0)",
-          details: "Beneficiary: Meridian Wealth Custody LLC | Routing: 021000021 | Account: 8849201944 | Ref: Include your MW Account ID"
+          details: "Beneficiary: Space Wealth Custody LLC | Routing: 021000021 | Account: 8849201944 | Ref: Include your SW Account ID"
         },
         {
           id: "PM-2",
           title: "USDC / USDT Institutional Settlement",
           network: "Ethereum ERC-20 (Instant)",
-          details: "Wallet: 0x71C7656EC7ab88b098defB751B7401B5f6d8976F | Confirmations: 12 blocks | Include MW Account ID in memo"
+          details: "Wallet: 0x71C7656EC7ab88b098defB751B7401B5f6d8976F | Confirmations: 12 blocks | Include SW Account ID in memo"
         }
       ],
       advisorRequests: []
@@ -710,6 +889,280 @@
     let currentUserEmail = localStorage.getItem(LOCAL_SESSION_KEY) || null;
     let adminUnlocked = false;
     let activePaymentMethod = null;
+
+    // Live Forex & Multi-Asset Trading Analysis State
+    const FX_MARKETS = [
+      {
+        symbol: "EUR / USD",
+        short: "EURUSD",
+        name: "Euro / U.S. Dollar Spot",
+        price: 1.0894,
+        decimals: 4,
+        step: 0.0003,
+        changePct: "+0.42%",
+        changePips: "+45 pips",
+        positive: true,
+        signal: "STRONG BUY",
+        range: "24H Range: 1.0842 — 1.0912",
+        rsi: "61.8 • Bullish",
+        macd: "+0.0018 • Crossover",
+        ema: "Above 200-EMA",
+        atr: "68 Pips (Active)",
+        r2: "1.0945",
+        r1: "1.0918",
+        s1: "1.0860",
+        s2: "1.0825",
+        longPct: 68,
+        commentary: "Institutional buy-side accumulation holds firmly above the 1.0860 London session pivot. DXY softness and narrowing Bund-Treasury yield spreads favor continuation toward 1.0918 and 1.0945 liquidity pools.",
+        candles: [1.0848, 1.0856, 1.0852, 1.0864, 1.0871, 1.0868, 1.0879, 1.0885, 1.0881, 1.0890, 1.0894]
+      },
+      {
+        symbol: "GBP / USD",
+        short: "GBPUSD",
+        name: "British Pound / U.S. Dollar Spot",
+        price: 1.2768,
+        decimals: 4,
+        step: 0.0004,
+        changePct: "+0.31%",
+        changePips: "+39 pips",
+        positive: true,
+        signal: "BUY",
+        range: "24H Range: 1.2710 — 1.2785",
+        rsi: "58.4 • Bullish",
+        macd: "+0.0012 • Positive",
+        ema: "Above 200-EMA",
+        atr: "82 Pips (Moderate)",
+        r2: "1.2830",
+        r1: "1.2795",
+        s1: "1.2725",
+        s2: "1.2690",
+        longPct: 64,
+        commentary: "Sterling maintains higher-low structure following UK services resilience. Interbank order books show resting bids at 1.2725–1.2740 targeting a clean breakout through 1.2795.",
+        candles: [1.2718, 1.2725, 1.2721, 1.2736, 1.2742, 1.2739, 1.2751, 1.2758, 1.2755, 1.2763, 1.2768]
+      },
+      {
+        symbol: "USD / JPY",
+        short: "USDJPY",
+        name: "U.S. Dollar / Japanese Yen Spot",
+        price: 151.42,
+        decimals: 2,
+        step: 0.04,
+        changePct: "-0.38%",
+        changePips: "-57 pips",
+        positive: false,
+        signal: "SELL BIAS",
+        range: "24H Range: 151.15 — 152.18",
+        rsi: "41.2 • Bearish",
+        macd: "-0.240 • Bearish",
+        ema: "Testing 50-EMA",
+        atr: "114 Pips (Elevated)",
+        r2: "152.35",
+        r1: "151.90",
+        s1: "151.05",
+        s2: "150.50",
+        longPct: 37,
+        commentary: "Sovereign rate-differential compression and Tokyo session hedging pressure have capped rallies below 151.90. Desk flow favors downside rotation toward the 151.05 psychological handle.",
+        candles: [152.12, 152.04, 152.08, 151.92, 151.84, 151.88, 151.71, 151.60, 151.65, 151.49, 151.42]
+      },
+      {
+        symbol: "XAU / USD",
+        short: "XAUUSD",
+        name: "Spot Gold / U.S. Dollar",
+        price: 2748.60,
+        decimals: 2,
+        step: 0.85,
+        changePct: "+0.74%",
+        changePips: "+$20.15",
+        positive: true,
+        signal: "STRONG BUY",
+        range: "24H Range: 2724.10 — 2754.80",
+        rsi: "65.4 • Momentum",
+        macd: "+6.42 • Expanding",
+        ema: "Strong Uptrend",
+        atr: "$24.60 (High)",
+        r2: "2772.00",
+        r1: "2758.50",
+        s1: "2732.00",
+        s2: "2718.00",
+        longPct: 74,
+        commentary: "Central bank reserve accumulation and institutional inflation-hedge allocations continue to drive spot gold higher. Dips toward $2,732 remain well supported by physical and ETF inflows.",
+        candles: [2726.4, 2729.8, 2728.1, 2733.5, 2736.9, 2735.2, 2740.8, 2744.1, 2742.9, 2746.3, 2748.6]
+      },
+      {
+        symbol: "BTC / USD",
+        short: "BTCUSD",
+        name: "Bitcoin Institutional Spot",
+        price: 98420.00,
+        decimals: 2,
+        step: 35.0,
+        changePct: "+1.65%",
+        changePips: "+$1,598",
+        positive: true,
+        signal: "ACCUMULATE",
+        range: "24H Range: 96,450 — 99,120",
+        rsi: "63.1 • Bullish",
+        macd: "+412.5 • Bullish",
+        ema: "Above 200-EMA",
+        atr: "$2,180 (Active)",
+        r2: "101,500",
+        r1: "99,500",
+        s1: "96,800",
+        s2: "95,200",
+        longPct: 71,
+        commentary: "Institutional custody inflows and T+0 stablecoin settlement demand keep spot structure constructive above $96,800 support, eyeing a psychological test of $100,000.",
+        candles: [96620, 96950, 96810, 97240, 97580, 97410, 97890, 98120, 97980, 98290, 98420]
+      }
+    ];
+
+    let activeFxIndex = 0;
+
+    function renderFxTicker() {
+      const track = document.getElementById("fx-ticker-track");
+      if (!track) return;
+      const itemsHtml = FX_MARKETS.map(m => `
+        <span class="inline-flex items-center gap-2">
+          <span class="text-slate-400 font-bold">${m.short}</span>
+          <span class="text-white font-semibold">${m.price.toFixed(m.decimals)}</span>
+          <span class="${m.positive ? "text-emerald-400" : "text-rose-400"}">${m.changePct}</span>
+        </span>
+      `).join(`<span class="text-slate-700">|</span>`);
+      track.innerHTML = itemsHtml + `<span class="text-slate-700">|</span>` + itemsHtml;
+    }
+
+    function renderFxTabs() {
+      const container = document.getElementById("fx-pair-tabs");
+      if (!container) return;
+      container.innerHTML = FX_MARKETS.map((m, idx) => {
+        const isActive = idx === activeFxIndex;
+        return `
+          <button type="button" onclick="selectFxPair(${idx})" class="text-left rounded-xl p-3.5 border transition ${isActive ? "bg-slate-900 border-amber-400 shadow-lg shadow-amber-500/10" : "bg-slate-900/50 border-slate-800 hover:border-slate-700"}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold font-mono text-white">${m.symbol}</span>
+              <span class="text-[11px] font-mono font-semibold ${m.positive ? "text-emerald-400" : "text-rose-400"}">${m.changePct}</span>
+            </div>
+            <p class="text-sm font-mono font-bold text-slate-200 mt-1">${m.price.toFixed(m.decimals)}</p>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderFxChart(m) {
+      const svg = document.getElementById("fx-chart-svg");
+      if (!svg) return;
+      const vals = m.candles;
+      const min = Math.min(...vals);
+      const max = Math.max(...vals);
+      const span = max - min || 1;
+      const w = 640;
+      const h = 210;
+      const padX = 24;
+      const padY = 22;
+
+      const points = vals.map((v, i) => {
+        const x = padX + (i / (vals.length - 1)) * (w - padX * 2);
+        const y = h - padY - ((v - min) / span) * (h - padY * 2);
+        return { x, y, v };
+      });
+
+      const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(1)} ${h - padY} L ${points[0].x.toFixed(1)} ${h - padY} Z`;
+      const strokeColor = m.positive ? "#34d399" : "#fb7185";
+      const fillColor = m.positive ? "rgba(52, 211, 153, 0.14)" : "rgba(251, 113, 133, 0.14)";
+
+      const gridLines = [0.2, 0.5, 0.8].map(r => {
+        const gy = (padY + r * (h - padY * 2)).toFixed(1);
+        return `<line x1="${padX}" y1="${gy}" x2="${w - padX}" y2="${gy}" stroke="#1e293b" stroke-dasharray="4 4" stroke-width="1" />`;
+      }).join("");
+
+      const candlesSvg = points.map((p, i) => {
+        const prev = i > 0 ? points[i - 1].y : p.y + (m.positive ? 8 : -8);
+        const isUp = p.y <= prev;
+        const barColor = isUp ? "#10b981" : "#f43f5e";
+        const top = Math.min(p.y, prev);
+        const barH = Math.max(Math.abs(p.y - prev), 6);
+        return `
+          <line x1="${p.x.toFixed(1)}" y1="${(top - 7).toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${(top + barH + 7).toFixed(1)}" stroke="${barColor}" stroke-width="1.5" />
+          <rect x="${(p.x - 6).toFixed(1)}" y="${top.toFixed(1)}" width="12" height="${barH.toFixed(1)}" rx="2" fill="${barColor}" opacity="0.85" />
+        `;
+      }).join("");
+
+      const last = points[points.length - 1];
+      svg.innerHTML = `
+        ${gridLines}
+        <path d="${areaPath}" fill="${fillColor}" />
+        <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        ${candlesSvg}
+        <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="5" fill="#fbbf24" />
+      `;
+    }
+
+    function renderActiveFxPanel() {
+      const m = FX_MARKETS[activeFxIndex];
+      if (!m) return;
+      document.getElementById("fx-active-pair").textContent = m.symbol;
+      document.getElementById("fx-active-name").textContent = m.name;
+      document.getElementById("fx-active-price").textContent = m.price.toFixed(m.decimals);
+
+      const chgEl = document.getElementById("fx-active-change");
+      chgEl.textContent = `${m.changePct} (${m.changePips})`;
+      chgEl.className = `text-xs font-mono font-bold ${m.positive ? "text-emerald-400" : "text-rose-400"}`;
+
+      const badgeEl = document.getElementById("fx-signal-badge");
+      badgeEl.textContent = m.signal;
+      badgeEl.className = m.positive
+        ? "text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+        : "text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30";
+
+      document.getElementById("fx-range-label").textContent = m.range;
+      document.getElementById("fx-desk-commentary").textContent = m.commentary;
+      document.getElementById("fx-rsi").textContent = m.rsi;
+      document.getElementById("fx-macd").textContent = m.macd;
+      document.getElementById("fx-ema").textContent = m.ema;
+      document.getElementById("fx-atr").textContent = m.atr;
+      document.getElementById("fx-r2").textContent = m.r2;
+      document.getElementById("fx-r1").textContent = m.r1;
+      document.getElementById("fx-s1").textContent = m.s1;
+      document.getElementById("fx-s2").textContent = m.s2;
+
+      const shortPct = 100 - m.longPct;
+      document.getElementById("fx-flow-label").textContent = `${m.longPct}% Long / ${shortPct}% Short`;
+      document.getElementById("fx-flow-bar").style.width = `${m.longPct}%`;
+      document.getElementById("fx-last-updated").textContent = "Live Desk Feed • " + new Date().toLocaleTimeString();
+
+      renderFxChart(m);
+    }
+
+    function selectFxPair(idx) {
+      activeFxIndex = idx;
+      renderFxTabs();
+      renderActiveFxPanel();
+    }
+
+    function startLiveFxSimulation() {
+      renderFxTicker();
+      renderFxTabs();
+      renderActiveFxPanel();
+
+      setInterval(() => {
+        FX_MARKETS.forEach(m => {
+          const delta = (Math.random() - 0.48) * m.step;
+          m.price = Number((m.price + delta).toFixed(m.decimals));
+          m.candles.push(m.price);
+          if (m.candles.length > 11) m.candles.shift();
+        });
+        renderFxTicker();
+        renderFxTabs();
+        renderActiveFxPanel();
+      }, 4500);
+    }
+
+    function jumpToTradingDesk() {
+      showSection("public");
+      setTimeout(() => {
+        const el = document.getElementById("live-trading-analysis");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
 
     function setSyncBanner(show, msg) {
       const banner = document.getElementById("sync-banner");
@@ -779,505 +1232,4 @@
         if (!res.ok) throw new Error("Save failed: " + res.status);
         setSyncBanner(false, "");
       } catch (err) {
-        setSyncBanner(true, "Cloud save error: " + err.message);
-      }
-    }
-
-    async function refreshFromCloud() {
-      await loadFromCloud();
-      renderPortal();
-      if (adminUnlocked) renderAdmin();
-    }
-
-    function formatMoney(num) {
-      const n = Number(num) || 0;
-      return n.toLocaleString("en-US", { style: "currency", currency: "USD" });
-    }
-
-    function showSection(section) {
-      document.getElementById("public-section").classList.add("hidden");
-      document.getElementById("portal-section").classList.add("hidden");
-      document.getElementById("admin-section").classList.add("hidden");
-      document.getElementById(`${section}-section`).classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (section === "portal") renderPortal();
-      if (section === "admin" && adminUnlocked) renderAdmin();
-    }
-
-    function openRegisterTab() {
-      showSection("portal");
-      switchAuthTab("register");
-    }
-
-    function switchAuthTab(tab) {
-      const isLogin = tab === "login";
-      document.getElementById("login-form").classList.toggle("hidden", !isLogin);
-      document.getElementById("register-form").classList.toggle("hidden", isLogin);
-      document.getElementById("tab-login").className = `flex-1 pb-3 text-sm font-semibold border-b-2 ${isLogin ? "border-amber-400 text-white" : "border-transparent text-slate-400"}`;
-      document.getElementById("tab-register").className = `flex-1 pb-3 text-sm font-semibold border-b-2 ${!isLogin ? "border-amber-400 text-white" : "border-transparent text-slate-400"}`;
-    }
-
-    async function handleClientLogin(e) {
-      e.preventDefault();
-      await loadFromCloud();
-      const email = document.getElementById("login-email").value.trim().toLowerCase();
-      const pass = document.getElementById("login-password").value;
-      const err = document.getElementById("login-error");
-
-      const user = appData.users.find(u => u.email.toLowerCase() === email && u.password === pass);
-      if (!user) {
-        err.textContent = "Invalid email or password.";
-        err.classList.remove("hidden");
-        return;
-      }
-      err.classList.add("hidden");
-      currentUserEmail = user.email;
-      localStorage.setItem(LOCAL_SESSION_KEY, currentUserEmail);
-      renderPortal();
-    }
-
-    async function handleClientRegister(e) {
-      e.preventDefault();
-      await loadFromCloud();
-      const name = document.getElementById("reg-name").value.trim();
-      const email = document.getElementById("reg-email").value.trim().toLowerCase();
-      const password = document.getElementById("reg-password").value;
-      const mandate = document.getElementById("reg-mandate").value;
-      const err = document.getElementById("reg-error");
-
-      if (appData.users.some(u => u.email.toLowerCase() === email)) {
-        err.textContent = "An account with this email already exists.";
-        err.classList.remove("hidden");
-        return;
-      }
-
-      err.classList.add("hidden");
-      const newAccount = {
-        accountId: "MW-" + Math.floor(10000 + Math.random() * 90000),
-        name,
-        email,
-        password,
-        mandate,
-        total: 0,
-        invested: 0,
-        cash: 0,
-        ledger: [
-          {
-            id: "TX-" + Math.floor(100 + Math.random() * 900),
-            date: new Date().toISOString().slice(0, 10),
-            desc: "Account Opened - Awaiting Initial Funding",
-            status: "Settled",
-            amount: 0
-          }
-        ]
-      };
-
-      appData.users.push(newAccount);
-      await saveToCloud();
-      currentUserEmail = newAccount.email;
-      localStorage.setItem(LOCAL_SESSION_KEY, currentUserEmail);
-      renderPortal();
-    }
-
-    function handleClientLogout() {
-      currentUserEmail = null;
-      localStorage.removeItem(LOCAL_SESSION_KEY);
-      renderPortal();
-    }
-
-    function renderPortal() {
-      const navBtn = document.getElementById("nav-portal-btn");
-      const authCard = document.getElementById("portal-auth-card");
-      const dash = document.getElementById("portal-dashboard");
-
-      const user = currentUserEmail
-        ? appData.users.find(u => u.email.toLowerCase() === currentUserEmail.toLowerCase())
-        : null;
-
-      if (!user) {
-        navBtn.textContent = "Client Sign In";
-        authCard.classList.remove("hidden");
-        dash.classList.add("hidden");
-        return;
-      }
-
-      navBtn.textContent = user.name.split(" ")[0] + "'s Portal";
-      authCard.classList.add("hidden");
-      dash.classList.remove("hidden");
-
-      document.getElementById("dash-account-id").textContent = user.accountId;
-      document.getElementById("dash-name").textContent = user.name;
-      document.getElementById("dash-mandate").textContent = user.mandate;
-      document.getElementById("dash-total").textContent = formatMoney(user.total);
-      document.getElementById("dash-invested").textContent = formatMoney(user.invested);
-      document.getElementById("dash-cash").textContent = formatMoney(user.cash);
-
-      const pmContainer = document.getElementById("dash-payment-methods");
-      pmContainer.innerHTML = appData.paymentMethods.map((pm, idx) => `
-        <button type="button" onclick="openPaymentModal(${idx})" class="text-left bg-slate-950 hover:bg-slate-950/70 border border-slate-800 hover:border-amber-400/60 rounded-xl p-4 transition group cursor-pointer">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-sm font-semibold text-white group-hover:text-amber-300 transition">${pm.title}</span>
-            <span class="text-[11px] bg-amber-400/10 text-amber-300 border border-amber-400/20 px-2 py-0.5 rounded-full">${pm.network}</span>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed line-clamp-2 break-all">${pm.details}</p>
-          <p class="text-[11px] font-semibold text-amber-400 mt-3 flex items-center gap-1">
-            <span>Tap to view &amp; copy instructions</span>
-            <span>&rarr;</span>
-          </p>
-        </button>
-      `).join("") || `<p class="text-xs text-slate-500">No funding rails configured yet.</p>`;
-
-      const tbody = document.getElementById("dash-ledger-body");
-      tbody.innerHTML = (user.ledger || []).slice().reverse().map(tx => `
-        <tr>
-          <td class="px-5 py-3 font-mono text-xs text-slate-400">${tx.id}</td>
-          <td class="px-5 py-3 text-xs text-slate-300">${tx.date}</td>
-          <td class="px-5 py-3 text-xs text-white">${tx.desc}</td>
-          <td class="px-5 py-3 text-xs"><span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">${tx.status}</span></td>
-          <td class="px-5 py-3 text-xs text-right font-semibold ${tx.amount >= 0 ? "text-emerald-400" : "text-slate-200"}">
-            ${tx.amount >= 0 ? "+" : ""}${formatMoney(tx.amount)}
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    // Clickable Payment Modal Logic
-    function openPaymentModal(idx) {
-      const pm = appData.paymentMethods[idx];
-      if (!pm) return;
-      activePaymentMethod = pm;
-      document.getElementById("modal-pm-network").textContent = pm.network;
-      document.getElementById("modal-pm-title").textContent = pm.title;
-      document.getElementById("modal-pm-details").textContent = pm.details;
-      document.getElementById("modal-copy-btn").textContent = "Copy Settlement Details";
-      document.getElementById("deposit-notice-amount").value = "";
-      document.getElementById("deposit-notice-feedback").classList.add("hidden");
-      document.getElementById("payment-modal").classList.remove("hidden");
-    }
-
-    function closePaymentModal() {
-      document.getElementById("payment-modal").classList.add("hidden");
-      activePaymentMethod = null;
-    }
-
-    function copyPaymentDetails() {
-      if (!activePaymentMethod) return;
-      navigator.clipboard.writeText(activePaymentMethod.details);
-      const btn = document.getElementById("modal-copy-btn");
-      btn.textContent = "Copied to Clipboard!";
-      setTimeout(() => { btn.textContent = "Copy Settlement Details"; }, 2000);
-    }
-
-    async function submitDepositNotice(e) {
-      e.preventDefault();
-      if (!activePaymentMethod || !currentUserEmail) return;
-      const amount = parseFloat(document.getElementById("deposit-notice-amount").value);
-      if (isNaN(amount) || amount <= 0) return;
-
-      await loadFromCloud();
-      const user = appData.users.find(u => u.email.toLowerCase() === currentUserEmail.toLowerCase());
-      if (!user) return;
-
-      user.ledger.push({
-        id: "TX-" + Math.floor(100 + Math.random() * 900),
-        date: new Date().toISOString().slice(0, 10),
-        desc: `Deposit Notice (${activePaymentMethod.title})`,
-        status: "Pending",
-        amount
-      });
-
-      await saveToCloud();
-      renderPortal();
-
-      const fb = document.getElementById("deposit-notice-feedback");
-      fb.textContent = "Pending deposit logged in your ledger for T+0 treasury verification.";
-      fb.classList.remove("hidden");
-      document.getElementById("deposit-notice-amount").value = "";
-    }
-
-    // Concierge Chatbot + Live Person Escalation Logic
-    function toggleChatbot() {
-      document.getElementById("chatbot-window").classList.toggle("hidden");
-    }
-
-    function appendChatBubble(text, isUser) {
-      const box = document.getElementById("chatbot-messages");
-      const div = document.createElement("div");
-      div.className = isUser
-        ? "ml-auto max-w-[85%] bg-amber-500 text-slate-950 font-medium rounded-2xl rounded-tr-none p-3 leading-relaxed"
-        : "max-w-[85%] bg-slate-800 text-slate-200 rounded-2xl rounded-tl-none p-3 leading-relaxed";
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function getBotReply(q) {
-      const text = q.toLowerCase();
-      if (text.includes("fund") || text.includes("pay") || text.includes("wire") || text.includes("deposit") || text.includes("t+0")) {
-        return "Sign in to your Client Portal and tap any card under Approved Funding & Payment Methods to copy our Fedwire, SWIFT GPI, or ERC-20 T+0 settlement instructions and log a pending deposit.";
-      }
-      if (text.includes("history") || text.includes("founded") || text.includes("about") || text.includes("aum") || text.includes("14.2")) {
-        return "Founded in 2008 in New York and Zurich, Meridian Wealth Management oversees $14.2B+ in Assets Under Management across 42+ jurisdictions with T+0 instant global settlement.";
-      }
-      if (text.includes("open") || text.includes("register") || text.includes("account") || text.includes("sign")) {
-        return "Click 'Open Client Account' on the homepage (or 'Create Account' inside Client Sign In) to generate your institutional MW Account ID immediately.";
-      }
-      if (text.includes("person") || text.includes("human") || text.includes("agent") || text.includes("advisor") || text.includes("live")) {
-        return "You can connect directly with a real senior advisor right now—tap 'Connect with a Real Person' below to send your details straight to our live desk.";
-      }
-      return "Our institutional desk operates 24/7 across New York, Zurich, London, and Singapore. If you would like tailored portfolio or treasury assistance, tap 'Connect with a Real Person' below.";
-    }
-
-    function askBot(question) {
-      appendChatBubble(question, true);
-      setTimeout(() => {
-        appendChatBubble(getBotReply(question), false);
-        document.getElementById("live-advisor-bar").classList.remove("hidden");
-      }, 250);
-    }
-
-    function handleChatSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById("chatbot-input");
-      const msg = input.value.trim();
-      if (!msg) return;
-      input.value = "";
-      askBot(msg);
-    }
-
-    function openLiveAdvisorForm() {
-      document.getElementById("live-advisor-bar").classList.add("hidden");
-      document.getElementById("live-advisor-form").classList.remove("hidden");
-      if (currentUserEmail) {
-        const user = appData.users.find(u => u.email.toLowerCase() === currentUserEmail.toLowerCase());
-        if (user) {
-          document.getElementById("advisor-req-name").value = user.name;
-          document.getElementById("advisor-req-contact").value = user.email;
-        }
-      }
-    }
-
-    function closeLiveAdvisorForm() {
-      document.getElementById("live-advisor-form").classList.add("hidden");
-      document.getElementById("live-advisor-bar").classList.remove("hidden");
-    }
-
-    async function submitLiveAdvisorRequest(e) {
-      e.preventDefault();
-      const name = document.getElementById("advisor-req-name").value.trim();
-      const contact = document.getElementById("advisor-req-contact").value.trim();
-      const note = document.getElementById("advisor-req-note").value.trim();
-
-      await loadFromCloud();
-      if (!Array.isArray(appData.advisorRequests)) appData.advisorRequests = [];
-
-      appData.advisorRequests.push({
-        id: "ADV-" + Math.floor(1000 + Math.random() * 9000),
-        timestamp: new Date().toLocaleString(),
-        name,
-        contact,
-        note
-      });
-
-      await saveToCloud();
-
-      document.getElementById("advisor-req-name").value = "";
-      document.getElementById("advisor-req-contact").value = "";
-      document.getElementById("advisor-req-note").value = "";
-      document.getElementById("live-advisor-form").classList.add("hidden");
-
-      appendChatBubble(`Live Advisor Request (${name}) sent to our senior advisory desk. A specialist will reach out to ${contact} shortly.`, false);
-      if (adminUnlocked) renderAdmin();
-    }
-
-    // Admin Logic
-    async function handleAdminUnlock(e) {
-      e.preventDefault();
-      const code = document.getElementById("admin-passcode-input").value;
-      const err = document.getElementById("admin-error");
-      if (code !== ADMIN_PASSCODE) {
-        err.classList.remove("hidden");
-        return;
-      }
-      err.classList.add("hidden");
-      adminUnlocked = true;
-      document.getElementById("admin-gate").classList.add("hidden");
-      document.getElementById("admin-workspace").classList.remove("hidden");
-      await loadFromCloud();
-      renderAdmin();
-    }
-
-    function lockAdmin() {
-      adminUnlocked = false;
-      document.getElementById("admin-passcode-input").value = "";
-      document.getElementById("admin-gate").classList.remove("hidden");
-      document.getElementById("admin-workspace").classList.add("hidden");
-    }
-
-    function renderAdmin() {
-      document.getElementById("admin-user-count").textContent = appData.users.length;
-      const select = document.getElementById("admin-user-select");
-      const prevSelected = select.value;
-
-      select.innerHTML = appData.users.map((u, idx) =>
-        `<option value="${idx}">${u.name} (${u.accountId}) — ${u.email}</option>`
-      ).join("");
-
-      if (prevSelected && Number(prevSelected) < appData.users.length) {
-        select.value = prevSelected;
-      }
-
-      loadSelectedUserIntoAdmin();
-      renderAdminPaymentMethods();
-      renderAdminInquiries();
-    }
-
-    function loadSelectedUserIntoAdmin() {
-      const idx = Number(document.getElementById("admin-user-select").value) || 0;
-      const user = appData.users[idx];
-      if (!user) return;
-
-      document.getElementById("admin-edit-total").value = user.total;
-      document.getElementById("admin-edit-invested").value = user.invested;
-      document.getElementById("admin-edit-cash").value = user.cash;
-
-      const tbody = document.getElementById("admin-ledger-body");
-      tbody.innerHTML = (user.ledger || []).slice().reverse().map(tx => `
-        <tr>
-          <td class="px-3 py-2 font-mono text-slate-400">${tx.id}</td>
-          <td class="px-3 py-2 text-slate-300">${tx.date}</td>
-          <td class="px-3 py-2 text-white">${tx.desc}</td>
-          <td class="px-3 py-2 text-slate-300">${tx.status}</td>
-          <td class="px-3 py-2 text-right font-semibold ${tx.amount >= 0 ? "text-emerald-400" : "text-slate-200"}">${formatMoney(tx.amount)}</td>
-        </tr>
-      `).join("");
-    }
-
-    async function saveUserBalances() {
-      const idx = Number(document.getElementById("admin-user-select").value) || 0;
-      const user = appData.users[idx];
-      if (!user) return;
-
-      user.total = parseFloat(document.getElementById("admin-edit-total").value) || 0;
-      user.invested = parseFloat(document.getElementById("admin-edit-invested").value) || 0;
-      user.cash = parseFloat(document.getElementById("admin-edit-cash").value) || 0;
-
-      await saveToCloud();
-      renderPortal();
-      alert("Balances updated and synced to cloud.");
-    }
-
-    async function addUserTransaction() {
-      const idx = Number(document.getElementById("admin-user-select").value) || 0;
-      const user = appData.users[idx];
-      if (!user) return;
-
-      const desc = document.getElementById("tx-desc").value.trim() || "Portfolio Adjustment";
-      const amount = parseFloat(document.getElementById("tx-amount").value);
-      const status = document.getElementById("tx-status").value;
-
-      if (isNaN(amount)) {
-        alert("Enter a valid dollar amount.");
-        return;
-      }
-
-      user.ledger.push({
-        id: "TX-" + Math.floor(100 + Math.random() * 900),
-        date: new Date().toISOString().slice(0, 10),
-        desc,
-        status,
-        amount
-      });
-
-      user.cash = (Number(user.cash) || 0) + amount;
-      user.total = (Number(user.total) || 0) + amount;
-
-      document.getElementById("tx-desc").value = "";
-      document.getElementById("tx-amount").value = "";
-
-      await saveToCloud();
-      loadSelectedUserIntoAdmin();
-      renderPortal();
-    }
-
-    function renderAdminPaymentMethods() {
-      const container = document.getElementById("admin-payment-list");
-      container.innerHTML = appData.paymentMethods.map((pm, idx) => `
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-start justify-between gap-2">
-          <div>
-            <p class="text-xs font-semibold text-white">${pm.title} <span class="text-amber-400">(${pm.network})</span></p>
-            <p class="text-[11px] text-slate-400 mt-1 break-all">${pm.details}</p>
-          </div>
-          <button onclick="deletePaymentMethod(${idx})" class="text-[11px] text-rose-400 hover:text-rose-300 shrink-0">Remove</button>
-        </div>
-      `).join("");
-    }
-
-    async function addPaymentMethod(e) {
-      e.preventDefault();
-      const title = document.getElementById("pm-title").value.trim();
-      const network = document.getElementById("pm-network").value.trim();
-      const details = document.getElementById("pm-details").value.trim();
-
-      appData.paymentMethods.push({
-        id: "PM-" + Date.now(),
-        title,
-        network,
-        details
-      });
-
-      document.getElementById("pm-title").value = "";
-      document.getElementById("pm-network").value = "";
-      document.getElementById("pm-details").value = "";
-
-      await saveToCloud();
-      renderAdminPaymentMethods();
-      renderPortal();
-    }
-
-    async function deletePaymentMethod(idx) {
-      appData.paymentMethods.splice(idx, 1);
-      await saveToCloud();
-      renderAdminPaymentMethods();
-      renderPortal();
-    }
-
-    function renderAdminInquiries() {
-      const list = appData.advisorRequests || [];
-      document.getElementById("admin-inquiry-count").textContent = list.length;
-      const container = document.getElementById("admin-inquiries-list");
-
-      if (list.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-500">No live advisor requests yet.</p>`;
-        return;
-      }
-
-      container.innerHTML = list.slice().reverse().map((req, revIdx) => {
-        const realIdx = list.length - 1 - revIdx;
-        return `
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-white">${req.name}</span>
-              <button onclick="dismissAdvisorRequest(${realIdx})" class="text-[11px] text-rose-400 hover:text-rose-300">Dismiss</button>
-            </div>
-            <p class="text-[11px] text-amber-400 break-all">${req.contact}</p>
-            <p class="text-xs text-slate-300 leading-relaxed">${req.note}</p>
-            <p class="text-[10px] text-slate-500">${req.timestamp}</p>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function dismissAdvisorRequest(idx) {
-      appData.advisorRequests.splice(idx, 1);
-      await saveToCloud();
-      renderAdminInquiries();
-    }
-
-    (async function init() {
-      await loadFromCloud();
-      renderPortal();
-    })();
-  </script>
-</body>
-</html>
+        setSyncBanner(true, "Cloud save error: "
