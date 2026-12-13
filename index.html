@@ -616,4 +616,1381 @@
               </div>
               <p class="text-[11px] text-slate-400 leading-relaxed">
                 Aggregated interbank liquidity positioning across New York &amp; London clearing desks.
-              </
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CLIENT PORTAL SECTION -->
+  <section id="portal-section" class="hidden max-w-6xl mx-auto px-5 py-10 flex-1 w-full">
+
+    <!-- Auth Card (Shown when logged out) -->
+    <div id="portal-auth-card" class="max-w-md mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+      <div class="flex border-b border-slate-800 mb-6">
+        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-amber-400 text-white">Sign In</button>
+        <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" onsubmit="handleClientLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Email Address</label>
+          <input id="login-email" type="email" required placeholder="investor@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <p id="login-error" class="hidden text-xs text-rose-400"></p>
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2.5 rounded-xl text-sm">
+          Sign In to Portal
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" onsubmit="handleClientRegister(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Full Legal Name</label>
+          <input id="reg-name" type="text" required placeholder="Jane Doe" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Email Address</label>
+          <input id="reg-email" type="email" required placeholder="investor@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Password</label>
+          <input id="reg-password" type="password" required placeholder="Create password" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Investment Mandate</label>
+          <select id="reg-mandate" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+            <option value="Global Endowment Mandate">Global Endowment Mandate</option>
+            <option value="Sovereign Income & Treasury">Sovereign Income &amp; Treasury</option>
+            <option value="Multi-Asset Growth Strategy">Multi-Asset Growth Strategy</option>
+          </select>
+        </div>
+        <p id="reg-error" class="hidden text-xs text-rose-400"></p>
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2.5 rounded-xl text-sm">
+          Complete Registration
+        </button>
+      </form>
+    </div>
+
+    <!-- Client Dashboard (Shown when logged in) -->
+    <div id="portal-dashboard" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <div>
+          <span id="dash-account-id" class="text-xs font-mono text-amber-400">SW-00000</span>
+          <h2 id="dash-name" class="text-2xl font-bold text-white mt-0.5">Investor Name</h2>
+          <p id="dash-mandate" class="text-xs text-slate-400 mt-1">Mandate</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="refreshFromCloud()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-xl border border-slate-700">Refresh Balance</button>
+          <button type="button" onclick="handleClientLogout()" class="text-xs bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 px-3.5 py-2 rounded-xl border border-rose-500/30">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Balances -->
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <p class="text-xs text-slate-400 uppercase tracking-wider">Total Portfolio Value</p>
+          <p id="dash-total" class="text-2xl font-bold text-white mt-2">$0.00</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <p class="text-xs text-slate-400 uppercase tracking-wider">Allocated Capital</p>
+          <p id="dash-invested" class="text-2xl font-bold text-emerald-400 mt-2">$0.00</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <p class="text-xs text-slate-400 uppercase tracking-wider">Available Cash</p>
+          <p id="dash-cash" class="text-2xl font-bold text-amber-400 mt-2">$0.00</p>
+        </div>
+      </div>
+
+      <!-- Clickable Funding & Payment Methods -->
+      <div id="portal-funding-box" class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-semibold text-white">Approved Funding &amp; Payment Methods</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Tap any payment method below to open settlement details, copy credentials, or notify treasury</p>
+          </div>
+          <span class="text-[11px] text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2.5 py-1 rounded-full">Click a Method to Fund</span>
+        </div>
+        <div id="dash-payment-methods" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Ledger -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-800">
+          <h3 class="text-base font-semibold text-white">Transaction &amp; Allocation Ledger</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950/60 text-xs uppercase text-slate-400">
+              <tr>
+                <th class="px-5 py-3">Ref ID</th>
+                <th class="px-5 py-3">Date</th>
+                <th class="px-5 py-3">Description</th>
+                <th class="px-5 py-3">Status</th>
+                <th class="px-5 py-3 text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="dash-ledger-body" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN CONSOLE SECTION -->
+  <section id="admin-section" class="hidden max-w-6xl mx-auto px-5 py-10 flex-1 w-full">
+
+    <!-- Admin Passcode Gate -->
+    <div id="admin-gate" class="max-w-sm mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
+      <h2 class="text-xl font-bold text-white mb-1">Administrator Console</h2>
+      <p class="text-xs text-slate-400 mb-5">Enter your institutional admin passcode to manage clients, payment rails, and live advisor requests.</p>
+      <form onsubmit="handleAdminUnlock(event)" class="space-y-4">
+        <input id="admin-passcode-input" type="password" required placeholder="Enter passcode" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        <p id="admin-error" class="hidden text-xs text-rose-400">Invalid passcode.</p>
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2.5 rounded-xl text-sm">
+          Unlock Admin Console
+        </button>
+      </form>
+    </div>
+
+    <!-- Admin Workspace -->
+    <div id="admin-workspace" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <div>
+          <h2 class="text-xl font-bold text-white">Space Wealth Treasury &amp; Client Administration</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Changes sync automatically to all connected investor dashboards</p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="refreshFromCloud()" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-2 rounded-xl border border-slate-700">Sync Now</button>
+          <button type="button" onclick="lockAdmin()" class="text-xs bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 px-3.5 py-2 rounded-xl border border-rose-500/30">Lock Console</button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Client Selector & Balance Editor -->
+        <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">Select Registered Investor Account (<span id="admin-user-count">0</span> total)</label>
+            <select id="admin-user-select" onchange="loadSelectedUserIntoAdmin()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white"></select>
+          </div>
+
+          <div id="admin-selected-user-panel" class="space-y-4">
+            <div class="grid sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Total Value ($)</label>
+                <input id="admin-edit-total" type="number" step="0.01" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Allocated ($)</label>
+                <input id="admin-edit-invested" type="number" step="0.01" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Available Cash ($)</label>
+                <input id="admin-edit-cash" type="number" step="0.01" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+            </div>
+            <button type="button" onclick="saveUserBalances()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-4 py-2 rounded-xl text-xs">
+              Update Client Balances
+            </button>
+
+            <hr class="border-slate-800" />
+
+            <!-- Add Ledger Entry -->
+            <h4 class="text-sm font-semibold text-white">Post New Ledger Transaction</h4>
+            <div class="grid sm:grid-cols-4 gap-3">
+              <input id="tx-desc" type="text" placeholder="Wire Deposit / Yield" class="sm:col-span-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
+              <input id="tx-amount" type="number" step="0.01" placeholder="Amount (+ or -)" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
+              <select id="tx-status" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                <option value="Settled">Settled</option>
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+              </select>
+            </div>
+            <button type="button" onclick="addUserTransaction()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-4 py-2 rounded-xl text-xs">
+              Add Transaction &amp; Adjust Cash
+            </button>
+
+            <div class="overflow-x-auto pt-2">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-950 text-slate-400 uppercase">
+                  <tr>
+                    <th class="px-3 py-2">ID</th>
+                    <th class="px-3 py-2">Date</th>
+                    <th class="px-3 py-2">Description</th>
+                    <th class="px-3 py-2">Status</th>
+                    <th class="px-3 py-2 text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-ledger-body" class="divide-y divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Payment Methods + Live Concierge Escalations -->
+        <div class="space-y-6">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+            <div>
+              <h3 class="text-base font-semibold text-white">Payment &amp; Funding Methods</h3>
+              <p class="text-xs text-slate-400 mt-0.5">Clickable cards displayed inside all client dashboards</p>
+            </div>
+
+            <form onsubmit="addPaymentMethod(event)" class="space-y-3">
+              <input id="pm-title" type="text" required placeholder="Method Name (e.g. USD Wire / USDT)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
+              <input id="pm-network" type="text" required placeholder="Network / Rail (e.g. Fedwire / ERC-20)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
+              <textarea id="pm-details" rows="3" required placeholder="Account number, routing, wallet address, or instructions" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+              <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 rounded-xl text-xs">
+                + Add Payment Method
+              </button>
+            </form>
+
+            <div id="admin-payment-list" class="space-y-2.5 pt-2"></div>
+          </div>
+
+          <!-- Live Advisor Escalation Inbox -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-semibold text-white">Live Advisor Requests</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Visitors who requested a real advisor in chat</p>
+              </div>
+              <span id="admin-inquiry-count" class="text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full">0</span>
+            </div>
+            <div id="admin-inquiries-list" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLICKABLE PAYMENT METHOD MODAL -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modal-pm-network" class="text-[11px] font-semibold uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2.5 py-0.5 rounded-full">Network</span>
+          <h3 id="modal-pm-title" class="text-lg font-bold text-white mt-2">Payment Method</h3>
+        </div>
+        <button type="button" onclick="closePaymentModal()" class="text-slate-400 hover:text-white text-lg leading-none px-2 py-1">&times;</button>
+      </div>
+
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
+        <p class="text-[11px] uppercase tracking-wider text-slate-500">Official Settlement Instructions</p>
+        <p id="modal-pm-details" class="text-xs text-slate-200 leading-relaxed break-all select-all"></p>
+        <button type="button" id="modal-copy-btn" onclick="copyPaymentDetails()" class="mt-2 w-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold py-2 rounded-lg border border-slate-700 transition">
+          Copy Settlement Details
+        </button>
+      </div>
+
+      <form onsubmit="submitDepositNotice(event)" class="space-y-3 pt-2 border-t border-slate-800">
+        <p class="text-xs font-semibold text-white">Notify Treasury of Transfer (Optional)</p>
+        <div class="flex gap-2">
+          <input id="deposit-notice-amount" type="number" step="0.01" min="1" required placeholder="Amount Sent ($ USD)" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+          <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-4 py-2 rounded-xl text-xs shrink-0">
+            Log Pending Deposit
+          </button>
+        </div>
+        <p id="deposit-notice-feedback" class="hidden text-xs text-emerald-400"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING CLIENT CONCIERGE CHATBOT WITH REAL PERSON HANDOFF -->
+  <div class="fixed bottom-5 right-5 z-50">
+    <!-- Chat Window -->
+    <div id="chatbot-window" class="hidden mb-3 w-80 sm:w-96 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="bg-slate-950 border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div>
+            <p class="text-xs font-bold text-white">Space Wealth Client Concierge</p>
+            <p class="text-[10px] text-slate-400">Automated Desk + Live Senior Advisor Handoff</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleChatbot()" class="text-slate-400 hover:text-white text-lg leading-none px-1">&times;</button>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chatbot-messages" class="p-4 space-y-3 h-64 overflow-y-auto text-xs bg-slate-900/95">
+        <div class="bg-slate-800 text-slate-200 rounded-2xl rounded-tl-none p-3 leading-relaxed">
+          Welcome to Space Wealth Management ($14.2B+ AUM). Ask any question below, or connect directly with a real senior advisor after our instant response.
+        </div>
+      </div>
+
+      <!-- Connect With a Real Person Panel (Shown after every bot response) -->
+      <div id="live-advisor-bar" class="hidden px-3 py-2 bg-amber-500/10 border-t border-amber-500/30 flex items-center justify-between gap-2">
+        <span class="text-[11px] text-amber-200">Need tailored guidance?</span>
+        <button type="button" onclick="openLiveAdvisorForm()" class="text-[11px] font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-1 rounded-full transition">
+          Connect with a Real Person
+        </button>
+      </div>
+
+      <!-- Live Person Handoff Form -->
+      <form id="live-advisor-form" onsubmit="submitLiveAdvisorRequest(event)" class="hidden p-3.5 bg-slate-950 border-t border-slate-800 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-bold text-amber-400">Direct Senior Advisor Desk</p>
+          <button type="button" onclick="closeLiveAdvisorForm()" class="text-xs text-slate-400 hover:text-white">Back to Chat</button>
+        </div>
+        <input id="advisor-req-name" type="text" required placeholder="Your Full Name" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400" />
+        <input id="advisor-req-contact" type="text" required placeholder="Email, Phone, or WhatsApp / Signal" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400" />
+        <textarea id="advisor-req-note" rows="2" required placeholder="How can our live advisor assist you?" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400"></textarea>
+        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2 rounded-lg text-xs">
+          Connect Me With Live Advisor Now
+        </button>
+      </form>
+
+      <!-- Quick Prompt Chips -->
+      <div class="px-3 py-2 bg-slate-950/70 border-t border-slate-800 flex flex-wrap gap-1.5">
+        <button type="button" onclick="askBot('How do I fund my account?')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-full">T+0 Funding Rails</button>
+        <button type="button" onclick="askBot('Tell me about Space Wealth AUM & history')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-full">$14.2B+ AUM</button>
+        <button type="button" onclick="openLiveAdvisorForm()" class="text-[11px] bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-full">Live Advisor</button>
+      </div>
+
+      <form onsubmit="handleChatSubmit(event)" class="p-2.5 bg-slate-950 border-t border-slate-800 flex gap-2">
+        <input id="chatbot-input" type="text" placeholder="Ask a question..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+        <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-3.5 py-2 rounded-xl text-xs">Send</button>
+      </form>
+    </div>
+
+    <!-- Floating Trigger Button -->
+    <button type="button" onclick="toggleChatbot()" class="ml-auto flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-3 rounded-full shadow-xl shadow-amber-500/25 text-xs transition">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>Client Concierge</span>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 py-8 px-5 text-center text-xs text-slate-500">
+    SPACE WEALTH MANAGEMENT LLC &bull; spacewealth.online &bull; $14.2B+ AUM &bull; Institutional Custody &amp; T+0 Settlement &bull; Est. 2008
+  </footer>
+
+  <script>
+    var ADMIN_PASSCODE = "2026";
+    var SUPABASE_URL = "https://hxhmffivulmkumtyhjhf.supabase.co";
+    var SUPABASE_ANON_KEY = "sb_publishable_Z55grbH68HZRKK8BRPRVJA_qjCzfL_y";
+    var LOCAL_SESSION_KEY = "meridian_session_email_v2";
+    var LOCAL_CACHE_KEY = "meridian_cloud_cache_v2";
+
+    var DEFAULT_PAYMENT_METHODS = [
+      {
+        id: "PM-1",
+        title: "Institutional USD Wire Transfer",
+        network: "Fedwire / SWIFT GPI (T+0)",
+        details: "Beneficiary: Space Wealth Custody LLC | Routing: 021000021 | Account: 8849201944 | Ref: Include your SW Account ID"
+      },
+      {
+        id: "PM-2",
+        title: "USDC / USDT Institutional Settlement",
+        network: "Ethereum ERC-20 (Instant)",
+        details: "Wallet: 0x71C7656EC7ab88b098defB751B7401B5f6d8976F | Confirmations: 12 blocks | Include SW Account ID in memo"
+      }
+    ];
+
+    var appData = {
+      users: [],
+      paymentMethods: DEFAULT_PAYMENT_METHODS.slice(),
+      advisorRequests: []
+    };
+    var currentUserEmail = null;
+    try {
+      currentUserEmail = localStorage.getItem(LOCAL_SESSION_KEY) || null;
+    } catch (e) {}
+    var adminUnlocked = false;
+    var activePaymentMethod = null;
+
+    function openMenuDrawer() {
+      var drawer = document.getElementById("menu-drawer-overlay");
+      if (drawer) drawer.classList.remove("hidden");
+    }
+
+    function closeMenuDrawer() {
+      var drawer = document.getElementById("menu-drawer-overlay");
+      if (drawer) drawer.classList.add("hidden");
+    }
+
+    function handleInvestNow() {
+      showSection("portal");
+      if (currentUserEmail) {
+        setTimeout(function () {
+          var box = document.getElementById("portal-funding-box");
+          if (box) box.scrollIntoView({ behavior: "smooth" });
+        }, 60);
+      } else {
+        switchAuthTab("register");
+      }
+    }
+
+    function normalizeAppData(raw) {
+      var safe = (raw && typeof raw === "object") ? raw : {};
+      var users = Array.isArray(safe.users) ? safe.users : [];
+      var paymentMethods = Array.isArray(safe.paymentMethods) && safe.paymentMethods.length > 0
+        ? safe.paymentMethods
+        : DEFAULT_PAYMENT_METHODS.slice();
+      var advisorRequests = Array.isArray(safe.advisorRequests) ? safe.advisorRequests : [];
+      return {
+        users: users,
+        paymentMethods: paymentMethods,
+        advisorRequests: advisorRequests
+      };
+    }
+
+    function showSection(section) {
+      var pub = document.getElementById("public-section");
+      var por = document.getElementById("portal-section");
+      var adm = document.getElementById("admin-section");
+      if (pub) pub.classList.add("hidden");
+      if (por) por.classList.add("hidden");
+      if (adm) adm.classList.add("hidden");
+
+      var target = document.getElementById(section + "-section");
+      if (target) target.classList.remove("hidden");
+
+      window.scrollTo(0, 0);
+      if (section === "portal") renderPortal();
+      if (section === "admin" && adminUnlocked) renderAdmin();
+    }
+
+    function navTo(section, e) {
+      if (e && e.preventDefault) e.preventDefault();
+      try {
+        history.replaceState(null, "", "#" + section);
+      } catch (err) {}
+      showSection(section);
+      return false;
+    }
+
+    function openRegisterTab(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      try {
+        history.replaceState(null, "", "#register");
+      } catch (err) {}
+      showSection("portal");
+      switchAuthTab("register");
+      return false;
+    }
+
+    function jumpToTradingDesk(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      showSection("public");
+      setTimeout(function () {
+        var el = document.getElementById("live-trading-analysis");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+      return false;
+    }
+
+    function handleHashRoute() {
+      var h = (window.location.hash || "").replace("#", "");
+      if (h === "portal") {
+        showSection("portal");
+      } else if (h === "register") {
+        showSection("portal");
+        switchAuthTab("register");
+      } else if (h === "admin") {
+        showSection("admin");
+      } else if (h === "public") {
+        showSection("public");
+      }
+    }
+
+    window.addEventListener("hashchange", handleHashRoute);
+
+    // Live Forex & Multi-Asset Trading Analysis State
+    var FX_MARKETS = [
+      {
+        symbol: "EUR / USD",
+        short: "EURUSD",
+        name: "Euro / U.S. Dollar Spot",
+        price: 1.0894,
+        decimals: 4,
+        step: 0.0003,
+        changePct: "+0.42%",
+        changePips: "+45 pips",
+        positive: true,
+        signal: "STRONG BUY",
+        range: "24H Range: 1.0842 - 1.0912",
+        rsi: "61.8 - Bullish",
+        macd: "+0.0018 - Crossover",
+        ema: "Above 200-EMA",
+        atr: "68 Pips (Active)",
+        r2: "1.0945",
+        r1: "1.0918",
+        s1: "1.0860",
+        s2: "1.0825",
+        longPct: 68,
+        commentary: "Institutional buy-side accumulation holds firmly above the 1.0860 London session pivot. DXY softness and narrowing Bund-Treasury yield spreads favor continuation toward 1.0918 and 1.0945 liquidity pools.",
+        candles: [1.0848, 1.0856, 1.0852, 1.0864, 1.0871, 1.0868, 1.0879, 1.0885, 1.0881, 1.0890, 1.0894]
+      },
+      {
+        symbol: "GBP / USD",
+        short: "GBPUSD",
+        name: "British Pound / U.S. Dollar Spot",
+        price: 1.2768,
+        decimals: 4,
+        step: 0.0004,
+        changePct: "+0.31%",
+        changePips: "+39 pips",
+        positive: true,
+        signal: "BUY",
+        range: "24H Range: 1.2710 - 1.2785",
+        rsi: "58.4 - Bullish",
+        macd: "+0.0012 - Positive",
+        ema: "Above 200-EMA",
+        atr: "82 Pips (Moderate)",
+        r2: "1.2830",
+        r1: "1.2795",
+        s1: "1.2725",
+        s2: "1.2690",
+        longPct: 64,
+        commentary: "Sterling maintains higher-low structure following UK services resilience. Interbank order books show resting bids at 1.2725-1.2740 targeting a clean breakout through 1.2795.",
+        candles: [1.2718, 1.2725, 1.2721, 1.2736, 1.2742, 1.2739, 1.2751, 1.2758, 1.2755, 1.2763, 1.2768]
+      },
+      {
+        symbol: "USD / JPY",
+        short: "USDJPY",
+        name: "U.S. Dollar / Japanese Yen Spot",
+        price: 151.42,
+        decimals: 2,
+        step: 0.04,
+        changePct: "-0.38%",
+        changePips: "-57 pips",
+        positive: false,
+        signal: "SELL BIAS",
+        range: "24H Range: 151.15 - 152.18",
+        rsi: "41.2 - Bearish",
+        macd: "-0.240 - Bearish",
+        ema: "Testing 50-EMA",
+        atr: "114 Pips (Elevated)",
+        r2: "152.35",
+        r1: "151.90",
+        s1: "151.05",
+        s2: "150.50",
+        longPct: 37,
+        commentary: "Sovereign rate-differential compression and Tokyo session hedging pressure have capped rallies below 151.90. Desk flow favors downside rotation toward the 151.05 psychological handle.",
+        candles: [152.12, 152.04, 152.08, 151.92, 151.84, 151.88, 151.71, 151.60, 151.65, 151.49, 151.42]
+      },
+      {
+        symbol: "XAU / USD",
+        short: "XAUUSD",
+        name: "Spot Gold / U.S. Dollar",
+        price: 2748.60,
+        decimals: 2,
+        step: 0.85,
+        changePct: "+0.74%",
+        changePips: "+$20.15",
+        positive: true,
+        signal: "STRONG BUY",
+        range: "24H Range: 2724.10 - 2754.80",
+        rsi: "65.4 - Momentum",
+        macd: "+6.42 - Expanding",
+        ema: "Strong Uptrend",
+        atr: "$24.60 (High)",
+        r2: "2772.00",
+        r1: "2758.50",
+        s1: "2732.00",
+        s2: "2718.00",
+        longPct: 74,
+        commentary: "Central bank reserve accumulation and institutional inflation-hedge allocations continue to drive spot gold higher. Dips toward $2,732 remain well supported by physical and ETF inflows.",
+        candles: [2726.4, 2729.8, 2728.1, 2733.5, 2736.9, 2735.2, 2740.8, 2744.1, 2742.9, 2746.3, 2748.6]
+      },
+      {
+        symbol: "BTC / USD",
+        short: "BTCUSD",
+        name: "Bitcoin Institutional Spot",
+        price: 98420.00,
+        decimals: 2,
+        step: 35.0,
+        changePct: "+1.65%",
+        changePips: "+$1,598",
+        positive: true,
+        signal: "ACCUMULATE",
+        range: "24H Range: 96,450 - 99,120",
+        rsi: "63.1 - Bullish",
+        macd: "+412.5 - Bullish",
+        ema: "Above 200-EMA",
+        atr: "$2,180 (Active)",
+        r2: "101,500",
+        r1: "99,500",
+        s1: "96,800",
+        s2: "95,200",
+        longPct: 71,
+        commentary: "Institutional custody inflows and T+0 stablecoin settlement demand keep spot structure constructive above $96,800 support, eyeing a psychological test of $100,000.",
+        candles: [96620, 96950, 96810, 97240, 97580, 97410, 97890, 98120, 97980, 98290, 98420]
+      }
+    ];
+
+    var activeFxIndex = 0;
+
+    function renderFxTicker() {
+      var track = document.getElementById("fx-ticker-track");
+      if (!track) return;
+      var html = "";
+      for (var i = 0; i < FX_MARKETS.length; i++) {
+        var m = FX_MARKETS[i];
+        var cls = m.positive ? "text-emerald-400" : "text-rose-400";
+        html += '<span class="inline-flex items-center gap-2">' +
+          '<span class="text-slate-400 font-bold">' + m.short + '</span>' +
+          '<span class="text-white font-semibold">' + m.price.toFixed(m.decimals) + '</span>' +
+          '<span class="' + cls + '">' + m.changePct + '</span>' +
+          '</span><span class="text-slate-700">|</span>';
+      }
+      track.innerHTML = html + html;
+    }
+
+    function renderFxTabs() {
+      var container = document.getElementById("fx-pair-tabs");
+      if (!container) return;
+      var html = "";
+      for (var i = 0; i < FX_MARKETS.length; i++) {
+        var m = FX_MARKETS[i];
+        var isActive = (i === activeFxIndex);
+        var boxCls = isActive
+          ? "bg-slate-900 border-amber-400 shadow-lg shadow-amber-500/10"
+          : "bg-slate-900/50 border-slate-800 hover:border-slate-700";
+        var pctCls = m.positive ? "text-emerald-400" : "text-rose-400";
+        html += '<button type="button" onclick="selectFxPair(' + i + ')" class="text-left rounded-xl p-3.5 border transition ' + boxCls + '">' +
+          '<div class="flex items-center justify-between">' +
+          '<span class="text-xs font-bold font-mono text-white">' + m.symbol + '</span>' +
+          '<span class="text-[11px] font-mono font-semibold ' + pctCls + '">' + m.changePct + '</span>' +
+          '</div>' +
+          '<p class="text-sm font-mono font-bold text-slate-200 mt-1">' + m.price.toFixed(m.decimals) + '</p>' +
+          '</button>';
+      }
+      container.innerHTML = html;
+    }
+
+    function renderFxChart(m) {
+      var svg = document.getElementById("fx-chart-svg");
+      if (!svg) return;
+      var vals = m.candles;
+      var min = Math.min.apply(null, vals);
+      var max = Math.max.apply(null, vals);
+      var span = (max - min) || 1;
+      var w = 640;
+      var h = 210;
+      var padX = 24;
+      var padY = 22;
+
+      var points = [];
+      for (var i = 0; i < vals.length; i++) {
+        var x = padX + (i / (vals.length - 1)) * (w - padX * 2);
+        var y = h - padY - ((vals[i] - min) / span) * (h - padY * 2);
+        points.push({ x: x, y: y });
+      }
+
+      var linePath = "";
+      for (var j = 0; j < points.length; j++) {
+        linePath += (j === 0 ? "M " : " L ") + points[j].x.toFixed(1) + " " + points[j].y.toFixed(1);
+      }
+      var lastPt = points[points.length - 1];
+      var firstPt = points[0];
+      var areaPath = linePath + " L " + lastPt.x.toFixed(1) + " " + (h - padY) + " L " + firstPt.x.toFixed(1) + " " + (h - padY) + " Z";
+      var strokeColor = m.positive ? "#34d399" : "#fb7185";
+      var fillColor = m.positive ? "rgba(52, 211, 153, 0.14)" : "rgba(251, 113, 133, 0.14)";
+
+      var ratios = [0.2, 0.5, 0.8];
+      var gridLines = "";
+      for (var r = 0; r < ratios.length; r++) {
+        var gy = (padY + ratios[r] * (h - padY * 2)).toFixed(1);
+        gridLines += '<line x1="' + padX + '" y1="' + gy + '" x2="' + (w - padX) + '" y2="' + gy + '" stroke="#1e293b" stroke-dasharray="4 4" stroke-width="1" />';
+      }
+
+      var candlesSvg = "";
+      for (var k = 0; k < points.length; k++) {
+        var p = points[k];
+        var prev = k > 0 ? points[k - 1].y : p.y + (m.positive ? 8 : -8);
+        var isUp = p.y <= prev;
+        var barColor = isUp ? "#10b981" : "#f43f5e";
+        var top = Math.min(p.y, prev);
+        var barH = Math.max(Math.abs(p.y - prev), 6);
+        candlesSvg += '<line x1="' + p.x.toFixed(1) + '" y1="' + (top - 7).toFixed(1) + '" x2="' + p.x.toFixed(1) + '" y2="' + (top + barH + 7).toFixed(1) + '" stroke="' + barColor + '" stroke-width="1.5" />' +
+          '<rect x="' + (p.x - 6).toFixed(1) + '" y="' + top.toFixed(1) + '" width="12" height="' + barH.toFixed(1) + '" rx="2" fill="' + barColor + '" opacity="0.85" />';
+      }
+
+      svg.innerHTML = gridLines +
+        '<path d="' + areaPath + '" fill="' + fillColor + '" />' +
+        '<path d="' + linePath + '" fill="none" stroke="' + strokeColor + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
+        candlesSvg +
+        '<circle cx="' + lastPt.x.toFixed(1) + '" cy="' + lastPt.y.toFixed(1) + '" r="5" fill="#fbbf24" />';
+    }
+
+    function renderActiveFxPanel() {
+      var m = FX_MARKETS[activeFxIndex];
+      if (!m) return;
+      document.getElementById("fx-active-pair").textContent = m.symbol;
+      document.getElementById("fx-active-name").textContent = m.name;
+      document.getElementById("fx-active-price").textContent = m.price.toFixed(m.decimals);
+
+      var chgEl = document.getElementById("fx-active-change");
+      chgEl.textContent = m.changePct + " (" + m.changePips + ")";
+      chgEl.className = "text-xs font-mono font-bold " + (m.positive ? "text-emerald-400" : "text-rose-400");
+
+      var badgeEl = document.getElementById("fx-signal-badge");
+      badgeEl.textContent = m.signal;
+      badgeEl.className = m.positive
+        ? "text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+        : "text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30";
+
+      document.getElementById("fx-range-label").textContent = m.range;
+      document.getElementById("fx-desk-commentary").textContent = m.commentary;
+      document.getElementById("fx-rsi").textContent = m.rsi;
+      document.getElementById("fx-macd").textContent = m.macd;
+      document.getElementById("fx-ema").textContent = m.ema;
+      document.getElementById("fx-atr").textContent = m.atr;
+      document.getElementById("fx-r2").textContent = m.r2;
+      document.getElementById("fx-r1").textContent = m.r1;
+      document.getElementById("fx-s1").textContent = m.s1;
+      document.getElementById("fx-s2").textContent = m.s2;
+
+      var shortPct = 100 - m.longPct;
+      document.getElementById("fx-flow-label").textContent = m.longPct + "% Long / " + shortPct + "% Short";
+      document.getElementById("fx-flow-bar").style.width = m.longPct + "%";
+      document.getElementById("fx-last-updated").textContent = "Live Desk Feed - " + new Date().toLocaleTimeString();
+
+      renderFxChart(m);
+    }
+
+    function selectFxPair(idx) {
+      activeFxIndex = idx;
+      renderFxTabs();
+      renderActiveFxPanel();
+    }
+
+    function startLiveFxSimulation() {
+      try {
+        renderFxTicker();
+        renderFxTabs();
+        renderActiveFxPanel();
+
+        setInterval(function () {
+          try {
+            for (var i = 0; i < FX_MARKETS.length; i++) {
+              var m = FX_MARKETS[i];
+              var delta = (Math.random() - 0.48) * m.step;
+              m.price = Number((m.price + delta).toFixed(m.decimals));
+              m.candles.push(m.price);
+              if (m.candles.length > 11) m.candles.shift();
+            }
+            renderFxTicker();
+            renderFxTabs();
+            renderActiveFxPanel();
+          } catch (e) {}
+        }, 4500);
+      } catch (err) {}
+    }
+
+    function setSyncBanner(show, msg) {
+      var banner = document.getElementById("sync-banner");
+      var text = document.getElementById("sync-banner-text");
+      if (!banner || !text) return;
+      if (!show) {
+        banner.classList.add("hidden");
+      } else {
+        text.textContent = msg;
+        banner.classList.remove("hidden");
+      }
+    }
+
+    function isCloudConfigured() {
+      return SUPABASE_URL.indexOf("https://") === 0 && SUPABASE_ANON_KEY.length > 20;
+    }
+
+    async function loadFromCloud() {
+      try {
+        var cached = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (cached) {
+          appData = normalizeAppData(JSON.parse(cached));
+        }
+      } catch (e) {}
+
+      if (!isCloudConfigured()) {
+        setSyncBanner(true, "Cloud database keys missing.");
+        return;
+      }
+
+      try {
+        var res = await fetch(SUPABASE_URL + "/rest/v1/meridian_store?id=eq.main&select=data", {
+          headers: {
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": "Bearer " + SUPABASE_ANON_KEY
+          }
+        });
+        if (!res.ok) throw new Error("Fetch failed: " + res.status);
+        var rows = await res.json();
+        if (rows && rows.length > 0 && rows[0].data) {
+          appData = normalizeAppData(rows[0].data);
+          try {
+            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
+          } catch (e) {}
+        } else {
+          await saveToCloud();
+        }
+        setSyncBanner(false, "");
+      } catch (err) {
+        setSyncBanner(true, "Cloud sync warning: Check Supabase RLS policy (" + err.message + ")");
+      }
+    }
+
+    async function saveToCloud() {
+      appData = normalizeAppData(appData);
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+      if (!isCloudConfigured()) return;
+
+      try {
+        var res = await fetch(SUPABASE_URL + "/rest/v1/meridian_store", {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates"
+          },
+          body: JSON.stringify({ id: "main", data: appData })
+        });
+        if (!res.ok) throw new Error("Save failed: " + res.status);
+        setSyncBanner(false, "");
+      } catch (err) {
+        setSyncBanner(true, "Cloud save error: " + err.message);
+      }
+    }
+
+    async function refreshFromCloud() {
+      await loadFromCloud();
+      renderPortal();
+      if (adminUnlocked) renderAdmin();
+    }
+
+    function formatMoney(num) {
+      var n = Number(num) || 0;
+      return n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+    }
+
+    function switchAuthTab(tab) {
+      var isLogin = (tab === "login");
+      document.getElementById("login-form").classList.toggle("hidden", !isLogin);
+      document.getElementById("register-form").classList.toggle("hidden", isLogin);
+      document.getElementById("tab-login").className = "flex-1 pb-3 text-sm font-semibold border-b-2 " + (isLogin ? "border-amber-400 text-white" : "border-transparent text-slate-400");
+      document.getElementById("tab-register").className = "flex-1 pb-3 text-sm font-semibold border-b-2 " + (!isLogin ? "border-amber-400 text-white" : "border-transparent text-slate-400");
+    }
+
+    async function handleClientLogin(e) {
+      e.preventDefault();
+      await loadFromCloud();
+      var email = document.getElementById("login-email").value.trim().toLowerCase();
+      var pass = document.getElementById("login-password").value;
+      var err = document.getElementById("login-error");
+
+      var user = appData.users.find(function (u) {
+        return u.email.toLowerCase() === email && u.password === pass;
+      });
+      if (!user) {
+        err.textContent = "Invalid email or password.";
+        err.classList.remove("hidden");
+        return;
+      }
+      err.classList.add("hidden");
+      currentUserEmail = user.email;
+      try {
+        localStorage.setItem(LOCAL_SESSION_KEY, currentUserEmail);
+      } catch (errStorage) {}
+      renderPortal();
+    }
+
+    async function handleClientRegister(e) {
+      e.preventDefault();
+      await loadFromCloud();
+      var name = document.getElementById("reg-name").value.trim();
+      var email = document.getElementById("reg-email").value.trim().toLowerCase();
+      var password = document.getElementById("reg-password").value;
+      var mandate = document.getElementById("reg-mandate").value;
+      var err = document.getElementById("reg-error");
+
+      var exists = appData.users.some(function (u) {
+        return u.email.toLowerCase() === email;
+      });
+      if (exists) {
+        err.textContent = "An account with this email already exists.";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      err.classList.add("hidden");
+      var newAccount = {
+        accountId: "SW-" + Math.floor(10000 + Math.random() * 90000),
+        name: name,
+        email: email,
+        password: password,
+        mandate: mandate,
+        total: 0,
+        invested: 0,
+        cash: 0,
+        ledger: [
+          {
+            id: "TX-" + Math.floor(100 + Math.random() * 900),
+            date: new Date().toISOString().slice(0, 10),
+            desc: "Account Opened - Awaiting Initial Funding",
+            status: "Settled",
+            amount: 0
+          }
+        ]
+      };
+
+      appData.users.push(newAccount);
+      await saveToCloud();
+      currentUserEmail = newAccount.email;
+      try {
+        localStorage.setItem(LOCAL_SESSION_KEY, currentUserEmail);
+      } catch (errStorage) {}
+      renderPortal();
+    }
+
+    function handleClientLogout() {
+      currentUserEmail = null;
+      try {
+        localStorage.removeItem(LOCAL_SESSION_KEY);
+      } catch (e) {}
+      renderPortal();
+    }
+
+    function renderPortal() {
+      var navBtn = document.getElementById("nav-portal-btn");
+      var authCard = document.getElementById("portal-auth-card");
+      var dash = document.getElementById("portal-dashboard");
+
+      var user = currentUserEmail
+        ? appData.users.find(function (u) { return u.email.toLowerCase() === currentUserEmail.toLowerCase(); })
+        : null;
+
+      if (!user) {
+        navBtn.textContent = "Client Sign In";
+        authCard.classList.remove("hidden");
+        dash.classList.add("hidden");
+        return;
+      }
+
+      navBtn.textContent = user.name.split(" ")[0] + "'s Portal";
+      authCard.classList.add("hidden");
+      dash.classList.remove("hidden");
+
+      document.getElementById("dash-account-id").textContent = user.accountId;
+      document.getElementById("dash-name").textContent = user.name;
+      document.getElementById("dash-mandate").textContent = user.mandate;
+      document.getElementById("dash-total").textContent = formatMoney(user.total);
+      document.getElementById("dash-invested").textContent = formatMoney(user.invested);
+      document.getElementById("dash-cash").textContent = formatMoney(user.cash);
+
+      var pmContainer = document.getElementById("dash-payment-methods");
+      var pmHtml = "";
+      for (var i = 0; i < appData.paymentMethods.length; i++) {
+        var pm = appData.paymentMethods[i];
+        pmHtml += '<button type="button" onclick="openPaymentModal(' + i + ')" class="text-left bg-slate-950 hover:bg-slate-950/70 border border-slate-800 hover:border-amber-400/60 rounded-xl p-4 transition group cursor-pointer">' +
+          '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+          '<span class="text-sm font-semibold text-white group-hover:text-amber-300 transition">' + pm.title + '</span>' +
+          '<span class="text-[11px] bg-amber-400/10 text-amber-300 border border-amber-400/20 px-2 py-0.5 rounded-full">' + pm.network + '</span>' +
+          '</div>' +
+          '<p class="text-xs text-slate-400 leading-relaxed line-clamp-2 break-all">' + pm.details + '</p>' +
+          '<p class="text-[11px] font-semibold text-amber-400 mt-3 flex items-center gap-1">' +
+          '<span>Tap to view &amp; copy instructions</span><span>&rarr;</span>' +
+          '</p></button>';
+      }
+      pmContainer.innerHTML = pmHtml || '<p class="text-xs text-slate-500">No funding rails configured yet.</p>';
+
+      var tbody = document.getElementById("dash-ledger-body");
+      var ledger = (user.ledger || []).slice().reverse();
+      var rowsHtml = "";
+      for (var j = 0; j < ledger.length; j++) {
+        var tx = ledger[j];
+        var amtCls = tx.amount >= 0 ? "text-emerald-400" : "text-slate-200";
+        var prefix = tx.amount >= 0 ? "+" : "";
+        rowsHtml += '<tr>' +
+          '<td class="px-5 py-3 font-mono text-xs text-slate-400">' + tx.id + '</td>' +
+          '<td class="px-5 py-3 text-xs text-slate-300">' + tx.date + '</td>' +
+          '<td class="px-5 py-3 text-xs text-white">' + tx.desc + '</td>' +
+          '<td class="px-5 py-3 text-xs"><span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">' + tx.status + '</span></td>' +
+          '<td class="px-5 py-3 text-xs text-right font-semibold ' + amtCls + '">' + prefix + formatMoney(tx.amount) + '</td>' +
+          '</tr>';
+      }
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function openPaymentModal(idx) {
+      var pm = appData.paymentMethods[idx];
+      if (!pm) return;
+      activePaymentMethod = pm;
+      document.getElementById("modal-pm-network").textContent = pm.network;
+      document.getElementById("modal-pm-title").textContent = pm.title;
+      document.getElementById("modal-pm-details").textContent = pm.details;
+      document.getElementById("modal-copy-btn").textContent = "Copy Settlement Details";
+      document.getElementById("deposit-notice-amount").value = "";
+      document.getElementById("deposit-notice-feedback").classList.add("hidden");
+      document.getElementById("payment-modal").classList.remove("hidden");
+    }
+
+    function closePaymentModal() {
+      document.getElementById("payment-modal").classList.add("hidden");
+      activePaymentMethod = null;
+    }
+
+    function copyPaymentDetails() {
+      if (!activePaymentMethod) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(activePaymentMethod.details).catch(function () {});
+      }
+      var btn = document.getElementById("modal-copy-btn");
+      btn.textContent = "Copied to Clipboard!";
+      setTimeout(function () { btn.textContent = "Copy Settlement Details"; }, 2000);
+    }
+
+    async function submitDepositNotice(e) {
+      e.preventDefault();
+      if (!activePaymentMethod || !currentUserEmail) return;
+      var amount = parseFloat(document.getElementById("deposit-notice-amount").value);
+      if (isNaN(amount) || amount <= 0) return;
+
+      await loadFromCloud();
+      var user = appData.users.find(function (u) { return u.email.toLowerCase() === currentUserEmail.toLowerCase(); });
+      if (!user) return;
+
+      user.ledger.push({
+        id: "TX-" + Math.floor(100 + Math.random() * 900),
+        date: new Date().toISOString().slice(0, 10),
+        desc: "Deposit Notice (" + activePaymentMethod.title + ")",
+        status: "Pending",
+        amount: amount
+      });
+
+      await saveToCloud();
+      renderPortal();
+
+      var fb = document.getElementById("deposit-notice-feedback");
+      fb.textContent = "Pending deposit logged in your ledger for T+0 treasury verification.";
+      fb.classList.remove("hidden");
+      document.getElementById("deposit-notice-amount").value = "";
+    }
+
+    // Concierge Chatbot + Live Person Escalation Logic
+    function toggleChatbot() {
+      document.getElementById("chatbot-window").classList.toggle("hidden");
+    }
+
+    function appendChatBubble(text, isUser) {
+      var box = document.getElementById("chatbot-messages");
+      if (!box) return;
+      var div = document.createElement("div");
+      div.className = isUser
+        ? "ml-auto max-w-[85%] bg-amber-500 text-slate-950 font-medium rounded-2xl rounded-tr-none p-3 leading-relaxed"
+        : "max-w-[85%] bg-slate-800 text-slate-200 rounded-2xl rounded-tl-none p-3 leading-relaxed";
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getBotReply(q) {
+      var text = (q || "").toLowerCase();
+      if (text.indexOf("fund") !== -1 || text.indexOf("pay") !== -1 || text.indexOf("wire") !== -1 || text.indexOf("deposit") !== -1 || text.indexOf("t+0") !== -1) {
+        return "Sign in to your Client Portal and tap any card under Approved Funding & Payment Methods to copy our Fedwire, SWIFT GPI, or ERC-20 T+0 settlement instructions and log a pending deposit.";
+      }
+      if (text.indexOf("forex") !== -1 || text.indexOf("fx") !== -1 || text.indexOf("trading") !== -1 || text.indexOf("analysis") !== -1 || text.indexOf("gold") !== -1) {
+        return "Scroll to the Live Forex & Multi-Asset Trading Analysis desk at the bottom of our profile page for real-time EUR/USD, GBP/USD, USD/JPY, Gold, and BTC technical signals and order-flow readings.";
+      }
+      if (text.indexOf("history") !== -1 || text.indexOf("founded") !== -1 || text.indexOf("about") !== -1 || text.indexOf("aum") !== -1 || text.indexOf("14.2") !== -1) {
+        return "Founded in 2008 in New York and Zurich, Space Wealth Management oversees $14.2B+ in Assets Under Management across 42+ jurisdictions with T+0 instant global settlement.";
+      }
+      if (text.indexOf("open") !== -1 || text.indexOf("register") !== -1 || text.indexOf("account") !== -1 || text.indexOf("sign") !== -1) {
+        return "Click 'Invest Now' or 'Open Client Account' on the corporate profile to generate your institutional SW Account ID immediately.";
+      }
+      if (text.indexOf("person") !== -1 || text.indexOf("human") !== -1 || text.indexOf("advisor") !== -1 || text.indexOf("live") !== -1) {
+        return "You can connect directly with a real senior advisor right now - tap 'Connect with a Real Person' below to send your details straight to our live desk.";
+      }
+      return "Our institutional desk operates 24/7 across New York, Zurich, London, and Singapore. If you would like tailored portfolio or treasury assistance, tap 'Connect with a Real Person' below.";
+    }
+
+    function askBot(question) {
+      var win = document.getElementById("chatbot-window");
+      if (win && win.classList.contains("hidden")) {
+        win.classList.remove("hidden");
+      }
+      document.getElementById("live-advisor-form").classList.add("hidden");
+      appendChatBubble(question, true);
+      var reply = getBotReply(question);
+      setTimeout(function () {
+        appendChatBubble(reply, false);
+        var bar = document.getElementById("live-advisor-bar");
+        if (bar) bar.classList.remove("hidden");
+      }, 220);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      var input = document.getElementById("chatbot-input");
+      var msg = input.value.trim();
+      if (!msg) return;
+      input.value = "";
+      askBot(msg);
+    }
+
+    function openLiveAdvisorForm() {
+      var win = document.getElementById("chatbot-window");
+      if (win && win.classList.contains("hidden")) {
+        win.classList.remove("hidden");
+      }
+      document.getElementById("live-advisor-bar").classList.add("hidden");
+      document.getElementById("live-advisor-form").classList.remove("hidden");
+      if (currentUserEmail) {
+        var user = appData.users.find(function (u) { return u.email.toLowerCase() === currentUserEmail.toLowerCase(); });
+        if (user) {
+          document.getElementById("advisor-req-name").value = user.name;
+          document.getElementById("advisor-req-contact").value = user.email;
+        }
+      }
+    }
+
+    function closeLiveAdvisorForm() {
+      document.getElementById("live-advisor-form").classList.add("hidden");
+      document.getElementById("live-advisor-bar").classList.remove("hidden");
+    }
+
+    async function submitLiveAdvisorRequest(e) {
+      e.preventDefault();
+      var name = document.getElementById("advisor-req-name").value.trim();
+      var contact = document.getElementById("advisor-req-contact").value.trim();
+      var note = document.getElementById("advisor-req-note").value.trim();
+
+      await loadFromCloud();
+      if (!Array.isArray(appData.advisorRequests)) appData.advisorRequests = [];
+
+      appData.advisorRequests.push({
+        id: "ADV-" + Math.floor(1000 + Math.random() * 9000),
+        timestamp: new Date().toLocaleString(),
+        name: name,
+        contact: contact,
+        note: note
+      });
+
+      await saveToCloud();
+
+      document.getElementById("advisor-req-name").value = "";
+      document.getElementById("advisor-req-contact").value = "";
+      document.getElementById("advisor-req-note").value = "";
+      document.getElementById("live-advisor-form").classList.add("hidden");
+
+      appendChatBubble("Live Advisor Request (" + name + ") sent to our senior advisory desk. A specialist will reach out to " + contact + " shortly.", false);
+      if (adminUnlocked) renderAdmin();
+    }
+
+    // Admin Logic
+    async function handleAdminUnlock(e) {
+      e.preventDefault();
+      var code = document.getElementById("admin-passcode-input").value;
+      var err = document.getElementById("admin-error");
+      if (code !== ADMIN_PASSCODE) {
+        err.classList.remove("hidden");
+        return;
+      }
+      err.classList.add("hidden");
+      adminUnlocked = true;
+      document.getElementById("admin-gate").classList.add("hidden");
+      document.getElementById("admin-workspace").classList.remove("hidden");
+      await loadFromCloud();
+      renderAdmin();
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      document.getElementById("admin-passcode-input").value = "";
+      document.getElementById("admin-gate").classList.remove("hidden");
+      document.getElementById("admin-workspace").classList.add("hidden");
+    }
+
+    function renderAdmin() {
+      document.getElementById("admin-user-count").textContent = appData.users.length;
+      var select = document.getElementById("admin-user-select");
+      var prevSelected = select.value;
+
+      var opts = "";
+      for (var i = 0; i < appData.users.length; i++) {
+        var u = appData.users[i];
+        opts += '<option value="' + i + '">' + u.name + ' (' + u.accountId + ') - ' + u.email + '</option>';
+      }
+      select.innerHTML = opts;
+
+      if (prevSelected && Number(prevSelected) < appData.users.length) {
+        select.value = prevSelected;
+      }
+
+      loadSelectedUserIntoAdmin();
+      renderAdminPaymentMethods();
+      renderAdminInquiries();
+    }
+
+    function loadSelectedUserIntoAdmin() {
+      var idx = Number(document.getElementById("admin-user-select").value) || 0;
+      var user = appData.users[idx];
+      if (!user) return;
+
+      document.getElementById("admin-edit-total").value = user.total;
+      document.getElementById("admin-edit-invested").value = user.invested;
+      document.getElementById("admin-edit-cash").value = user.cash;
+
+      var tbody = document.getElementById("admin-ledger-body");
+      var ledger = (user.ledger || []).slice().reverse();
+      var html = "";
+      for (var i = 0; i < ledger.length; i++) {
+        var tx = ledger[i];
+        var amtCls = tx.amount >= 0 ? "text-emerald-400" : "text-slate-200";
+        html += '<tr>' +
+          '<td class="px-3 py-2 font-mono text-slate-400">' + tx.id + '</td>' +
+          '<td class="px-3 py-2 text-slate-300">' + tx.date + '</td>' +
+          '<td class="px-3 py-2 text-white">' + tx.desc + '</td>' +
+          '<td class="px-3 py-2 text-slate-300">' + tx.status + '</td>' +
+          '<td class="px-3 py-2 text-right font-semibold ' + amtCls + '">' + formatMoney(tx.amount) + '</td>' +
+          '</tr>';
+      }
+      tbody.innerHTML = html;
+    }
+
+    async function saveUserBalances() {
+      var idx = Number(document.getElementById("admin-user-select").value) || 0;
+      var user = appData.users[idx];
+      if (!user) return;
+
+      user.total = parseFloat(document.getElementById("admin-edit-total").value) || 0;
+      user.invested = parseFloat(document.getElementById("admin-edit-invested").value) || 0;
+      user.cash = parseFloat(document.getElementById("admin-edit-cash").value) || 0;
+
+      await saveToCloud();
+      renderPortal();
+      alert("Balances updated and synced to cloud.");
+    }
+
+    async function addUserTransaction() {
+      var idx = Number(document.getElementById("admin-user-select").value) || 0;
+      var user = appData.users[idx];
+      if (!user) return;
+
+      var desc = document.getElementById("tx-desc").value.trim() || "Portfolio Adjustment";
+      var amount = parseFloat(document.getElementById("tx-amount").value);
+      var status = document.getElementById("tx-status").value;
+
+      if (isNaN(amount)) {
+        alert("Enter a valid dollar amount.");
+        return;
+      }
+
+      user.ledger.push({
+        id: "TX-" + Math.floor(100 + Math.random() * 900),
+        date: new Date().toISOString().slice(0, 10),
+        desc: desc,
+        status: status,
+        amount: amount
+      });
+
+      user.cash = (Number(user.cash) || 0) + amount;
+      user.total = (Number(user.total) || 0) + amount;
+
+      document.getElementById("tx-desc").value = "";
+      document.getElementById("tx-amount").value = "";
+
+      await saveToCloud();
+      loadSelectedUserIntoAdmin();
+      renderPortal();
+    }
+
+    function renderAdminPaymentMethods() {
+      var container = document.getElementById("admin-payment-list");
+      var html = "";
+      for (var i = 0; i < appData.paymentMethods.length; i++) {
+        var pm = appData.paymentMethods[i];
+        html += '<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-start justify-between gap-2">' +
+          '<div>' +
+          '<p class="text-xs font-semibold text-white">' + pm.title + ' <span class="text-amber-400">(' + pm.network + ')</span></p>' +
+          '<p class="text-[11px] text-slate-400 mt-1 break-all">' + pm.details + '</p>' +
+          '</div>' +
+          '<button type="button" onclick="deletePaymentMethod(' + i + ')" class="text-[11px] text-rose-400 hover:text-rose-300 shrink-0">Remove</button>' +
+          '</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    async function addPaymentMethod(e) {
+      e.preventDefault();
+      var title = document.getElementById("pm-title").value.trim();
+      var network = document.getElementById("pm-network").value.trim();
+      var details = document.getElementById("pm-details").value.trim();
+
+      appData.paymentMethods.push({
+        id: "PM-" + Date.now(),
+        title: title,
+        network: network,
+        details: details
+      });
+
+      document.getElementById("pm-title").value = "";
+      document.getElementById("pm-network").value = "";
+      document.getElementById("pm-details").value = "";
+
+      await saveToCloud();
+      renderAdminPaymentMethods();
+      renderPortal();
+    }
+
+    async function deletePaymentMethod(idx) {
+      appData.paymentMethods.splice(idx, 1);
+      await saveToCloud();
+      renderAdminPaymentMethods();
+      renderPortal();
+    }
+
+    function renderAdminInquiries() {
+      var list = appData.advisorRequests || [];
+      document.getElementById("admin-inquiry-count").textContent = list.length;
+      var container = document.getElementById("admin-inquiries-list");
+
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-500">No live advisor requests yet.</p>';
+        return;
+      }
+
+      var html = "";
+      for (var revIdx = 0; revIdx < list.length; revIdx++) {
+        var realIdx = list.length - 1 - revIdx;
+        var req = list[realIdx];
+        html += '<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1">' +
+          '<div class="flex items-center justify-between gap-2">' +
+          '<span class="text-xs font-bold text-white">' + req.name + '</span>' +
+          '<button type="button" onclick="dismissAdvisorRequest(' + realIdx + ')" class="text-[11px] text-rose-400 hover:text-rose-300">Dismiss</button>' +
+          '</div>' +
+          '<p class="text-[11px] text-amber-400 break-all">' + req.contact + '</p>' +
+          '<p class="text-xs text-slate-300 leading-relaxed">' + req.note + '</p>' +
+          '<p class="text-[10px] text-slate-500">' + req.timestamp + '</p>' +
+          '</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    async function dismissAdvisorRequest(idx) {
+      appData.advisorRequests.splice(idx, 1);
+      await saveToCloud();
+      renderAdminInquiries();
+    }
+
+    (async function init() {
+      handleHashRoute();
+      startLiveFxSimulation();
+      await loadFromCloud();
+      renderPortal();
+    })();
+  </script>
+</body>
+</html>
