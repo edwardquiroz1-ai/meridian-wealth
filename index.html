@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meridian Wealth Management | Institutional Advisory</title>
+  <title>Meridian Wealth Management | Global Institutional Advisory</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-400 selection:text-slate-950">
 
   <!-- Cloud Sync Status Banner -->
   <div id="sync-banner" class="hidden bg-amber-500/15 border-b border-amber-500/30 text-amber-200 text-xs px-4 py-2 text-center">
@@ -14,57 +14,205 @@
   </div>
 
   <!-- Navbar -->
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-40">
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-3">
-      <div class="cursor-pointer" onclick="showSection('public')">
-        <span class="text-lg font-bold tracking-tight text-white">MERIDIAN</span>
-        <span class="block text-[10px] tracking-[0.25em] text-amber-400 uppercase">Wealth Management</span>
+      <div class="cursor-pointer flex items-center gap-3" onclick="showSection('public')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-base shadow-lg shadow-amber-500/20">
+          M
+        </div>
+        <div>
+          <span class="text-base sm:text-lg font-bold tracking-tight text-white block leading-none">MERIDIAN</span>
+          <span class="block text-[10px] tracking-[0.25em] text-amber-400 uppercase mt-1">Wealth Management</span>
+        </div>
       </div>
       <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="showSection('public')" class="text-xs sm:text-sm text-slate-300 hover:text-white px-2.5 py-1.5">Overview</button>
-        <button id="nav-portal-btn" onclick="showSection('portal')" class="text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-1.5 rounded-lg border border-slate-700">Client Sign In</button>
-        <button onclick="showSection('admin')" class="text-xs sm:text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-3.5 py-1.5 rounded-lg">Admin</button>
+        <button onclick="showSection('public')" class="text-xs sm:text-sm text-slate-300 hover:text-white px-2.5 py-1.5 transition">Overview &amp; Heritage</button>
+        <button id="nav-portal-btn" onclick="showSection('portal')" class="text-xs sm:text-sm bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-1.5 rounded-lg border border-slate-700 transition">Client Sign In</button>
+        <button onclick="showSection('admin')" class="text-xs sm:text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-3.5 py-1.5 rounded-lg transition shadow-sm">Admin</button>
       </div>
     </div>
   </header>
 
-  <!-- PUBLIC OVERVIEW SECTION -->
-  <main id="public-section" class="max-w-6xl mx-auto px-5 py-14 flex-1">
-    <div class="max-w-2xl">
-      <span class="inline-block text-xs font-semibold uppercase tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded-full mb-5">
-        Institutional &amp; Private Client Advisory
-      </span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight mb-5">
-        Disciplined Capital Allocation for Global Investors.
-      </h1>
-      <p class="text-slate-400 text-base sm:text-lg leading-relaxed mb-8">
-        Meridian Wealth Management delivers multi-asset portfolio construction, institutional custody reporting, and bespoke liquidity mandates across global markets.
-      </p>
-      <div class="flex flex-wrap gap-3">
-        <button onclick="showSection('portal')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-6 py-3 rounded-xl text-sm">
-          Access Investor Portal
-        </button>
-        <button onclick="openRegisterTab()" class="bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-medium px-6 py-3 rounded-xl text-sm">
-          Open Client Account
-        </button>
+  <!-- PUBLIC OVERVIEW & HERITAGE SECTION -->
+  <main id="public-section" class="flex-1">
+    <!-- Hero Banner with Financial Architecture Backdrop -->
+    <div class="relative overflow-hidden border-b border-slate-800/80">
+      <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80"
+        alt="Global Financial District Architecture"
+        class="absolute inset-0 w-full h-full object-cover opacity-20"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/60"></div>
+
+      <div class="relative max-w-6xl mx-auto px-5 py-16 sm:py-24 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3.5 py-1.5 rounded-full mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            Institutional &amp; Private Client Advisory
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight mb-5">
+            Disciplined Capital Allocation for Global Investors.
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+            Meridian Wealth Management delivers multi-asset portfolio construction, institutional custody reporting, and bespoke liquidity mandates across global financial centers.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="showSection('portal')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-6 py-3.5 rounded-xl text-sm shadow-lg shadow-amber-500/20 transition">
+              Access Investor Portal
+            </button>
+            <button onclick="openRegisterTab()" class="bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 font-medium px-6 py-3.5 rounded-xl text-sm transition">
+              Open Client Account
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Portfolio Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80"
+              alt="Global Market Analytics"
+              class="w-full h-44 object-cover border-b border-slate-800"
+            />
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-wider text-slate-400">Institutional Flagship</span>
+                <span class="text-xs font-semibold text-emerald-400 bg-emerald-400/10 px-2.5 py-0.5 rounded-full">Active Custody</span>
+              </div>
+              <p class="text-lg font-bold text-white">Global Endowment &amp; Treasury Mandate</p>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Diversified exposure across sovereign fixed income, global equities, real infrastructure assets, and instant digital liquidity rails.
+              </p>
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800 text-center">
+                <div>
+                  <p class="text-[11px] text-slate-500">AUM</p>
+                  <p class="text-sm font-bold text-white">$4.8B+</p>
+                </div>
+                <div>
+                  <p class="text-[11px] text-slate-500">Settlement</p>
+                  <p class="text-sm font-bold text-amber-400">T+0 / Wire</p>
+                </div>
+                <div>
+                  <p class="text-[11px] text-slate-500">Jurisdictions</p>
+                  <p class="text-sm font-bold text-white">28+</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="grid sm:grid-cols-3 gap-5 mt-14">
-      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
-        <p class="text-xs uppercase tracking-wider text-slate-400 mb-2">Assets Under Advisory</p>
-        <p class="text-2xl font-bold text-white">$4.8B+</p>
-        <p class="text-xs text-slate-500 mt-2">Across sovereign, family office, and private mandates</p>
+    <!-- Investment Pillars with Visual Photography -->
+    <div class="max-w-6xl mx-auto px-5 py-16">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">Core Investment Strategies</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Built for Long-Term Capital Preservation &amp; Growth</h2>
       </div>
-      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
-        <p class="text-xs uppercase tracking-wider text-slate-400 mb-2">Custody &amp; Settlement</p>
-        <p class="text-2xl font-bold text-white">T+0 / Wire / Digital</p>
-        <p class="text-xs text-slate-500 mt-2">Multi-currency funding rails and verified audit trails</p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+          <img
+            src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80"
+            alt="Global Equities and Macro"
+            class="w-full h-44 object-cover"
+          />
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Global Multi-Asset Equities</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Systematic factor allocation across developed and emerging public markets with institutional risk budgeting and quarterly rebalancing.
+              </p>
+            </div>
+            <p class="text-xs font-semibold text-amber-400 mt-4">Target Horizon: 5–10+ Years</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+          <img
+            src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80"
+            alt="Sovereign Treasury and Fixed Income"
+            class="w-full h-44 object-cover"
+          />
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Sovereign Income &amp; Treasury</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Short-duration sovereign bills, investment-grade corporate credit, and liquidity reserves designed for predictable yield and daily access.
+              </p>
+            </div>
+            <p class="text-xs font-semibold text-amber-400 mt-4">Daily Liquidity &amp; Audit</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+          <img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+            alt="Digital Custody and Private Infrastructure"
+            class="w-full h-44 object-cover"
+          />
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Private Credit &amp; Digital Settlement</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Direct institutional private credit facilities paired with multi-rail Fedwire, SWIFT, and regulated stablecoin settlement infrastructure.
+              </p>
+            </div>
+            <p class="text-xs font-semibold text-amber-400 mt-4">24/7 Ledger Transparency</p>
+          </div>
+        </div>
       </div>
-      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
-        <p class="text-xs uppercase tracking-wider text-slate-400 mb-2">Client Reporting</p>
-        <p class="text-2xl font-bold text-white">Real-Time NAV</p>
-        <p class="text-xs text-slate-500 mt-2">24/7 portfolio valuation, ledger history, and funding instructions</p>
+    </div>
+
+    <!-- Institutional Heritage & History Timeline -->
+    <div class="bg-slate-900/50 border-y border-slate-800/80 py-16">
+      <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-400">Our Heritage &amp; Track Record</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Nearly Two Decades of Fiduciary Stewardship</h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Founded in 2008 to bring institutional-grade risk discipline and transparent custody reporting to family offices, endowments, and private investors worldwide, Meridian has navigated multiple global market cycles without compromising capital security.
+          </p>
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+            alt="Meridian Advisory Boardroom"
+            class="w-full h-48 object-cover rounded-2xl border border-slate-800 mt-4"
+          />
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex gap-4">
+            <div class="text-amber-400 font-mono font-bold text-sm shrink-0 pt-0.5">2008</div>
+            <div>
+              <h4 class="text-sm font-bold text-white">Founding in New York &amp; Zurich</h4>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Established by former institutional fixed-income and endowment portfolio managers focused on downside protection and transparent custody.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex gap-4">
+            <div class="text-amber-400 font-mono font-bold text-sm shrink-0 pt-0.5">2014</div>
+            <div>
+              <h4 class="text-sm font-bold text-white">$1.5B Assets Under Advisory Milestone</h4>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Expanded cross-border multi-currency mandates across Europe, North America, and the Middle East with dedicated family-office reporting.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex gap-4">
+            <div class="text-amber-400 font-mono font-bold text-sm shrink-0 pt-0.5">2020</div>
+            <div>
+              <h4 class="text-sm font-bold text-white">Real-Time Cloud Custody &amp; Client Portal Launch</h4>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Introduced 24/7 digital investor dashboards, live ledger verification, and multi-rail wire and digital asset settlement.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex gap-4">
+            <div class="text-amber-400 font-mono font-bold text-sm shrink-0 pt-0.5">2026</div>
+            <div>
+              <h4 class="text-sm font-bold text-white">$4.8B+ Global Advisory &amp; T+0 Treasury Rails</h4>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Serving global investors with instant settlement visibility, dedicated concierge support, and bespoke endowment strategies.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
@@ -73,7 +221,7 @@
   <section id="portal-section" class="hidden max-w-6xl mx-auto px-5 py-10 flex-1 w-full">
 
     <!-- Auth Card (Shown when logged out) -->
-    <div id="portal-auth-card" class="max-w-md mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
+    <div id="portal-auth-card" class="max-w-md mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
       <div class="flex border-b border-slate-800 mb-6">
         <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-amber-400 text-white">Sign In</button>
         <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white">Create Account</button>
@@ -155,13 +303,14 @@
         </div>
       </div>
 
-      <!-- Funding & Payment Methods -->
+      <!-- Clickable Funding & Payment Methods -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h3 class="text-base font-semibold text-white">Approved Funding &amp; Payment Methods</h3>
-            <p class="text-xs text-slate-400 mt-0.5">Use the official settlement instructions below to fund your mandate</p>
+            <p class="text-xs text-slate-400 mt-0.5">Tap any payment method below to open settlement details, copy credentials, or notify treasury</p>
           </div>
+          <span class="text-[11px] text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2.5 py-1 rounded-full">Click a Method to Fund</span>
         </div>
         <div id="dash-payment-methods" class="grid sm:grid-cols-2 gap-4"></div>
       </div>
@@ -283,7 +432,7 @@
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
           <div>
             <h3 class="text-base font-semibold text-white">Payment &amp; Funding Methods</h3>
-            <p class="text-xs text-slate-400 mt-0.5">Displayed inside all client dashboards</p>
+            <p class="text-xs text-slate-400 mt-0.5">Clickable cards displayed inside all client dashboards</p>
           </div>
 
           <form onsubmit="addPaymentMethod(event)" class="space-y-3">
@@ -301,9 +450,84 @@
     </div>
   </section>
 
+  <!-- CLICKABLE PAYMENT METHOD MODAL -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modal-pm-network" class="text-[11px] font-semibold uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2.5 py-0.5 rounded-full">Network</span>
+          <h3 id="modal-pm-title" class="text-lg font-bold text-white mt-2">Payment Method</h3>
+        </div>
+        <button onclick="closePaymentModal()" class="text-slate-400 hover:text-white text-lg leading-none px-2 py-1">&times;</button>
+      </div>
+
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
+        <p class="text-[11px] uppercase tracking-wider text-slate-500">Official Settlement Instructions</p>
+        <p id="modal-pm-details" class="text-xs text-slate-200 leading-relaxed break-all select-all"></p>
+        <button id="modal-copy-btn" onclick="copyPaymentDetails()" class="mt-2 w-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold py-2 rounded-lg border border-slate-700 transition">
+          Copy Settlement Details
+        </button>
+      </div>
+
+      <form onsubmit="submitDepositNotice(event)" class="space-y-3 pt-2 border-t border-slate-800">
+        <p class="text-xs font-semibold text-white">Notify Treasury of Transfer (Optional)</p>
+        <div class="flex gap-2">
+          <input id="deposit-notice-amount" type="number" step="0.01" min="1" required placeholder="Amount Sent ($ USD)" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+          <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-4 py-2 rounded-xl text-xs shrink-0">
+            Log Pending Deposit
+          </button>
+        </div>
+        <p id="deposit-notice-feedback" class="hidden text-xs text-emerald-400"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING CLIENT CONCIERGE CHATBOT -->
+  <div class="fixed bottom-5 right-5 z-50">
+    <!-- Chat Window -->
+    <div id="chatbot-window" class="hidden mb-3 w-80 sm:w-96 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="bg-slate-950 border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <div>
+            <p class="text-xs font-bold text-white">Meridian Client Concierge</p>
+            <p class="text-[10px] text-slate-400">24/7 Advisory &amp; Treasury Desk</p>
+          </div>
+        </div>
+        <button onclick="toggleChatbot()" class="text-slate-400 hover:text-white text-lg leading-none px-1">&times;</button>
+      </div>
+
+      <div id="chatbot-messages" class="p-4 space-y-3 h-64 overflow-y-auto text-xs bg-slate-900/95">
+        <div class="bg-slate-800 text-slate-200 rounded-2xl rounded-tl-none p-3 leading-relaxed">
+          Welcome to Meridian Wealth Management. How can our institutional desk assist you today?
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="px-3 py-2 bg-slate-950/70 border-t border-slate-800 flex flex-wrap gap-1.5">
+        <button onclick="askBot('How do I fund my account?')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-full">Funding Rails</button>
+        <button onclick="askBot('What is Meridian’s history?')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-full">Firm History</button>
+        <button onclick="askBot('How do I open an account?')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-full">Open Account</button>
+      </div>
+
+      <form onsubmit="handleChatSubmit(event)" class="p-2.5 bg-slate-950 border-t border-slate-800 flex gap-2">
+        <input id="chatbot-input" type="text" placeholder="Ask a question..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+        <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-3.5 py-2 rounded-xl text-xs">Send</button>
+      </form>
+    </div>
+
+    <!-- Floating Trigger Button -->
+    <button onclick="toggleChatbot()" class="ml-auto flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-3 rounded-full shadow-xl shadow-amber-500/25 text-xs transition">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>Client Concierge</span>
+    </button>
+  </div>
+
   <!-- Footer -->
-  <footer class="border-t border-slate-800 mt-16 py-6 text-center text-xs text-slate-500">
-    MERIDIAN WEALTH MANAGEMENT LLC &bull; Institutional Custody &amp; Advisory Portal
+  <footer class="border-t border-slate-800 py-8 px-5 text-center text-xs text-slate-500">
+    MERIDIAN WEALTH MANAGEMENT LLC &bull; Institutional Custody &amp; Advisory Portal &bull; Est. 2008
   </footer>
 
   <script>
@@ -351,6 +575,7 @@
     let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
     let currentUserEmail = localStorage.getItem(LOCAL_SESSION_KEY) || null;
     let adminUnlocked = false;
+    let activePaymentMethod = null;
 
     function setSyncBanner(show, msg) {
       const banner = document.getElementById("sync-banner");
@@ -439,6 +664,7 @@
       document.getElementById("portal-section").classList.add("hidden");
       document.getElementById("admin-section").classList.add("hidden");
       document.getElementById(`${section}-section`).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       if (section === "portal") renderPortal();
       if (section === "admin" && adminUnlocked) renderAdmin();
     }
@@ -552,14 +778,18 @@
       document.getElementById("dash-cash").textContent = formatMoney(user.cash);
 
       const pmContainer = document.getElementById("dash-payment-methods");
-      pmContainer.innerHTML = appData.paymentMethods.map(pm => `
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+      pmContainer.innerHTML = appData.paymentMethods.map((pm, idx) => `
+        <button type="button" onclick="openPaymentModal(${idx})" class="text-left bg-slate-950 hover:bg-slate-950/70 border border-slate-800 hover:border-amber-400/60 rounded-xl p-4 transition group cursor-pointer">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-sm font-semibold text-white">${pm.title}</span>
+            <span class="text-sm font-semibold text-white group-hover:text-amber-300 transition">${pm.title}</span>
             <span class="text-[11px] bg-amber-400/10 text-amber-300 border border-amber-400/20 px-2 py-0.5 rounded-full">${pm.network}</span>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed break-all">${pm.details}</p>
-        </div>
+          <p class="text-xs text-slate-400 leading-relaxed line-clamp-2 break-all">${pm.details}</p>
+          <p class="text-[11px] font-semibold text-amber-400 mt-3 flex items-center gap-1">
+            <span>Tap to view &amp; copy instructions</span>
+            <span>&rarr;</span>
+          </p>
+        </button>
       `).join("") || `<p class="text-xs text-slate-500">No funding rails configured yet.</p>`;
 
       const tbody = document.getElementById("dash-ledger-body");
@@ -576,6 +806,108 @@
       `).join("");
     }
 
+    // Clickable Payment Modal Logic
+    function openPaymentModal(idx) {
+      const pm = appData.paymentMethods[idx];
+      if (!pm) return;
+      activePaymentMethod = pm;
+      document.getElementById("modal-pm-network").textContent = pm.network;
+      document.getElementById("modal-pm-title").textContent = pm.title;
+      document.getElementById("modal-pm-details").textContent = pm.details;
+      document.getElementById("modal-copy-btn").textContent = "Copy Settlement Details";
+      document.getElementById("deposit-notice-amount").value = "";
+      document.getElementById("deposit-notice-feedback").classList.add("hidden");
+      document.getElementById("payment-modal").classList.remove("hidden");
+    }
+
+    function closePaymentModal() {
+      document.getElementById("payment-modal").classList.add("hidden");
+      activePaymentMethod = null;
+    }
+
+    function copyPaymentDetails() {
+      if (!activePaymentMethod) return;
+      navigator.clipboard.writeText(activePaymentMethod.details);
+      const btn = document.getElementById("modal-copy-btn");
+      btn.textContent = "Copied to Clipboard!";
+      setTimeout(() => { btn.textContent = "Copy Settlement Details"; }, 2000);
+    }
+
+    async function submitDepositNotice(e) {
+      e.preventDefault();
+      if (!activePaymentMethod || !currentUserEmail) return;
+      const amount = parseFloat(document.getElementById("deposit-notice-amount").value);
+      if (isNaN(amount) || amount <= 0) return;
+
+      await loadFromCloud();
+      const user = appData.users.find(u => u.email.toLowerCase() === currentUserEmail.toLowerCase());
+      if (!user) return;
+
+      user.ledger.push({
+        id: "TX-" + Math.floor(100 + Math.random() * 900),
+        date: new Date().toISOString().slice(0, 10),
+        desc: `Deposit Notice (${activePaymentMethod.title})`,
+        status: "Pending",
+        amount
+      });
+
+      await saveToCloud();
+      renderPortal();
+
+      const fb = document.getElementById("deposit-notice-feedback");
+      fb.textContent = "Pending deposit logged in your ledger for treasury verification.";
+      fb.classList.remove("hidden");
+      document.getElementById("deposit-notice-amount").value = "";
+    }
+
+    // Concierge Chatbot Logic
+    function toggleChatbot() {
+      document.getElementById("chatbot-window").classList.toggle("hidden");
+    }
+
+    function appendChatBubble(text, isUser) {
+      const box = document.getElementById("chatbot-messages");
+      const div = document.createElement("div");
+      div.className = isUser
+        ? "ml-auto max-w-[85%] bg-amber-500 text-slate-950 font-medium rounded-2xl rounded-tr-none p-3 leading-relaxed"
+        : "max-w-[85%] bg-slate-800 text-slate-200 rounded-2xl rounded-tl-none p-3 leading-relaxed";
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getBotReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes("fund") || text.includes("pay") || text.includes("wire") || text.includes("deposit")) {
+        return "Sign in to your Client Portal and tap any card under Approved Funding & Payment Methods to copy our Fedwire, SWIFT, or ERC-20 settlement instructions and log a pending deposit.";
+      }
+      if (text.includes("history") || text.includes("founded") || text.includes("about") || text.includes("2008")) {
+        return "Founded in 2008 in New York and Zurich, Meridian Wealth Management oversees $4.8B+ across sovereign, endowment, and private client mandates with 24/7 cloud custody reporting.";
+      }
+      if (text.includes("open") || text.includes("register") || text.includes("account") || text.includes("sign")) {
+        return "Click 'Open Client Account' on the homepage (or 'Create Account' inside Client Sign In) to generate your MW Account ID immediately.";
+      }
+      if (text.includes("withdraw") || text.includes("cash")) {
+        return "Available cash balances can be allocated or settled via your designated treasury rail. Use your Client Portal ledger to track settlement status in real time.";
+      }
+      return "Our institutional advisory desk is available 24/7. You can explore our investment mandates on the Overview page or sign in to your Client Portal to view live balances and clickable funding rails.";
+    }
+
+    function askBot(question) {
+      appendChatBubble(question, true);
+      setTimeout(() => appendChatBubble(getBotReply(question), false), 250);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatbot-input");
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = "";
+      askBot(msg);
+    }
+
+    // Admin Logic
     async function handleAdminUnlock(e) {
       e.preventDefault();
       const code = document.getElementById("admin-passcode-input").value;
